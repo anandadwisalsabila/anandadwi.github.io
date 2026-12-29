@@ -42,7 +42,6 @@
     }
     .slide-panel {
       flex: 0 0 100%;
-      contain: layout style paint;
       width: 100%;
       height: 100%;
       overflow-y: auto;
@@ -105,6 +104,63 @@
     .carousel.many .arrow, .carousel.many .count { display: block; }
     .carousel .empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: #8B3A4C; pointer-events: none; }
     .carousel.has-photo .empty { display: none; }
+    .vo-visual {
+      aspect-ratio: 4 / 5;
+      width: 100%;
+      flex: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.25rem;
+      background: radial-gradient(circle at 30% 20%, rgba(196, 138, 105, 0.25), transparent 55%), linear-gradient(145deg, #3A1F26 0%, #2A191D 100%);
+      color: #fff;
+      padding: 1.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .vo-visual .mic-ring {
+      width: 68px;
+      height: 68px;
+      border-radius: 9999px;
+      background: rgba(196, 138, 105, 0.16);
+      border: 1px solid rgba(196, 138, 105, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #E3B598;
+    }
+    .vo-visual .wave {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      height: 44px;
+    }
+    .vo-visual .wave span {
+      display: block;
+      width: 4px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, #E3B598 0%, #8B3A4C 100%);
+      opacity: 0.9;
+    }
+    .vo-visual .wave span:nth-child(1) { height: 14px; }
+    .vo-visual .wave span:nth-child(2) { height: 28px; }
+    .vo-visual .wave span:nth-child(3) { height: 42px; }
+    .vo-visual .wave span:nth-child(4) { height: 22px; }
+    .vo-visual .wave span:nth-child(5) { height: 36px; }
+    .vo-visual .wave span:nth-child(6) { height: 44px; }
+    .vo-visual .wave span:nth-child(7) { height: 26px; }
+    .vo-visual .wave span:nth-child(8) { height: 18px; }
+    .vo-visual .wave span:nth-child(9) { height: 32px; }
+    .vo-visual .vo-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #E3B598;
+      opacity: 0.9;
+    }
     #projectsGrid { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
     #projectsGrid .exp-card { width: 100%; }
     @media (min-width: 768px) { #projectsGrid .exp-card { width: calc((100% - 1rem) / 2); } }
@@ -479,7 +535,7 @@
           { src: 'moderator-2.jpg', caption: 'Sesi tanya jawab' },
           { src: 'moderator-3.jpg', caption: 'Bersama narasumber' }
         ] },
-      { categoryLabel: 'Dubber & VO', title: 'Dubber & Voice Over Talent', site: '', ig: '',
+      { categoryLabel: 'Dubber & VO', title: 'Dubber & Voice Over Talent', site: '', ig: '', visual: 'vo',
         summary: 'Mengisi suara untuk kebutuhan audio dan video.',
         // TAUTAN VIDEO HASIL DUBBING: tempel link YouTube / Instagram / Drive di antara tanda petik url.
         videos: [
@@ -528,7 +584,6 @@
         shot.setAttribute('aria-label', 'Perbesar foto: ' + d.caption);
         const img = new Image();
         img.alt = d.caption;
-        img.loading = 'lazy';
         img.decoding = 'async';
         let f = 0;
         img.onload = () => { shot.classList.add('ready'); update(); };
@@ -575,7 +630,24 @@
             ${extLink(item.ig, 'Instagram', 'text-muted hover:text-primary')}
           </div>
         </div>`;
-      card.prepend(makeCarousel(item));
+      if (item.visual === 'vo') {
+        const voBox = document.createElement('div');
+        voBox.className = 'vo-visual';
+        voBox.setAttribute('aria-hidden', 'true');
+        voBox.innerHTML = `
+          <div class="mic-ring">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+              <line x1="12" x2="12" y1="19" y2="22"/>
+            </svg>
+          </div>
+          <div class="wave"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <span class="vo-tag">Voice Over &amp; Dubbing</span>`;
+        card.prepend(voBox);
+      } else {
+        card.prepend(makeCarousel(item));
+      }
       projectsGrid.appendChild(card);
     });
 
