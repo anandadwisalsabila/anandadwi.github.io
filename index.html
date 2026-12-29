@@ -87,6 +87,21 @@
     .video-list[hidden] { display: none; }
     .video-list a { padding: 12px 16px; border-radius: 12px; background: #8B3A4C; color: #fff; font-size: 13px; font-weight: 700; }
     @media print { body { display: none !important; } }
+  
+    .carousel { position: relative; aspect-ratio: 1 / 1; min-height: 0; overflow: hidden; background: #F7EAED; flex: none; }
+    .carousel .track { position: absolute; inset: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+    .carousel .track::-webkit-scrollbar { display: none; }
+    .carousel .shot { position: relative; flex: 0 0 100%; height: 100%; padding: 0; border: 0; scroll-snap-align: start; display: none; }
+    .carousel .shot.ready { display: block; }
+    .carousel .shot img { width: 100%; height: 100%; object-fit: contain; }
+    .carousel .arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border-radius: 50%; border: 0; background: rgba(255,255,255,.92); color: #2A191D; font-size: 22px; line-height: 1; cursor: pointer; display: none; }
+    .carousel .arrow:disabled { opacity: .35; cursor: default; }
+    .carousel .prev { left: 8px; }
+    .carousel .next { right: 8px; }
+    .carousel .count { position: absolute; right: 8px; bottom: 8px; padding: 2px 9px; border-radius: 99px; background: rgba(42,25,29,.7); color: #fff; font-size: 11px; font-weight: 600; display: none; pointer-events: none; }
+    .carousel.many .arrow, .carousel.many .count { display: block; }
+    .carousel .empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: #8B3A4C; pointer-events: none; }
+    .carousel.has-photo .empty { display: none; }
   </style>
 </head>
 <body class="font-sans flex items-center justify-center p-0 md:p-6 lg:p-10">
@@ -252,7 +267,7 @@
                   Pengalaman &amp; <span class="text-primary">Dokumentasi</span>
                 </h2>
               </div>
-              <p class="text-xs text-muted">Klik nama organisasi untuk mengunjungi halamannya.</p>
+              <p class="text-xs text-muted">Geser foto untuk melihat lainnya, klik untuk memperbesar.</p>
             </div>
 
             <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
@@ -315,38 +330,6 @@
 
   </div>
 
-  <!-- ==================== MODAL DETAIL PENGALAMAN & GALERI DOKUMENTASI ==================== -->
-  <div id="caseModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true">
-    <div id="modalBackdrop" class="modal-backdrop absolute inset-0 bg-stone-900/50 backdrop-blur-sm opacity-0"></div>
-    <div id="modalDialog" class="modal-dialog is-closed relative w-full max-w-2xl rounded-2xl bg-white border border-stone-200 shadow-2xl opacity-0 overflow-hidden max-h-[88vh] flex flex-col">
-      <div class="flex items-center justify-between px-6 py-4 border-b border-stone-100">
-        <div>
-          <span id="modalNum" class="text-xs font-extrabold text-primary mr-2"></span>
-          <span id="modalCategory" class="text-[11px] font-bold uppercase tracking-wider text-muted"></span>
-        </div>
-        <button id="closeModalBtn" type="button" class="w-8 h-8 rounded-full border border-stone-200 text-muted hover:text-ink hover:border-primary flex items-center justify-center">&times;</button>
-      </div>
-      <div class="p-6 overflow-y-auto space-y-5">
-        <div>
-          <h3 id="modalTitle" class="text-xl font-extrabold text-ink mb-2"></h3>
-          <p id="modalDesc" class="text-sm text-muted leading-relaxed"></p>
-        </div>
-
-        <div class="p-4 rounded-xl bg-stone-50 border border-stone-100">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-primary mb-3">Dokumentasi Kegiatan</p>
-          <div id="modalGallery" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
-        </div>
-
-        <div id="modalVideos" class="video-list" hidden></div>
-
-        <div class="p-4 rounded-xl bg-primary-soft border border-primary/15">
-          <p class="text-[10px] font-bold uppercase tracking-wider text-primary mb-2">Peran &amp; Poin Utama</p>
-          <ul id="modalHighlights" class="space-y-1.5 text-sm text-ink"></ul>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- ==================== ZOOM FOTO ==================== -->
   <dialog id="lightbox" aria-label="Foto dokumentasi">
     <button type="button" id="lbClose" aria-label="Tutup">&times;</button>
@@ -396,7 +379,7 @@
     if (nextSlideBtn) nextSlideBtn.addEventListener('click', () => goToSlide(currentSlide + 1));
 
     document.addEventListener('keydown', (e) => {
-      if (!document.getElementById('caseModal').classList.contains('hidden')) return;
+      if (document.getElementById('lightbox').open) return;
       if (e.key === 'ArrowRight') goToSlide(currentSlide + 1);
       if (e.key === 'ArrowLeft') goToSlide(currentSlide - 1);
     });
@@ -459,7 +442,9 @@
         docs: [
           { src: 'sinfoni-1.jpg', caption: 'On-air di studio' },
           { src: 'sinfoni-2.jpg', caption: 'Persiapan siaran' },
-          { src: 'sinfoni-3.jpg', caption: 'Bersama tim' }
+          { src: 'sinfoni-3.jpg', caption: 'Bersama tim' },
+          { src: 'sinfoni-4.jpg', caption: 'Kegiatan siaran' },
+          { src: 'sinfoni-5.jpg', caption: 'Kegiatan siaran' }
         ] },
       { categoryLabel: 'Komunitas Beasiswa BI', title: 'GenBI (Generasi Baru Indonesia)',
         site: '', ig: 'https://www.instagram.com/genbi.ntb',
@@ -469,7 +454,9 @@
         docs: [
           { src: 'genbi-1.jpg', caption: 'Kegiatan GenBI' },
           { src: 'genbi-2.jpg', caption: 'Pengabdian masyarakat' },
-          { src: 'genbi-3.jpg', caption: 'Bersama anggota' }
+          { src: 'genbi-3.jpg', caption: 'Bersama anggota' },
+          { src: 'genbi-4.jpg', caption: 'Kegiatan GenBI' },
+          { src: 'genbi-5.jpg', caption: 'Kegiatan GenBI' }
         ] },
       { categoryLabel: 'Organisasi Kampus', title: 'HMPS KPI UIN Mataram',
         site: '', ig: '',
@@ -479,7 +466,9 @@
         docs: [
           { src: 'hmps-1.jpg', caption: 'Kegiatan himpunan' },
           { src: 'hmps-2.jpg', caption: 'Kepanitiaan' },
-          { src: 'hmps-3.jpg', caption: 'Forum mahasiswa' }
+          { src: 'hmps-3.jpg', caption: 'Forum mahasiswa' },
+          { src: 'hmps-4.jpg', caption: 'Kegiatan himpunan' },
+          { src: 'hmps-5.jpg', caption: 'Kegiatan himpunan' }
         ] },
       { categoryLabel: 'MC', title: 'Master of Ceremony', site: '', ig: '',
         summary: 'Memandu acara formal maupun semi-formal.',
@@ -488,7 +477,9 @@
         docs: [
           { src: 'mc-1.jpg', caption: 'Memandu acara' },
           { src: 'mc-2.jpg', caption: 'Di atas panggung' },
-          { src: 'mc-3.jpg', caption: 'Bersama penyelenggara' }
+          { src: 'mc-3.jpg', caption: 'Bersama penyelenggara' },
+          { src: 'mc-4.jpg', caption: 'Kegiatan MC' },
+          { src: 'mc-5.jpg', caption: 'Kegiatan MC' }
         ] },
       { categoryLabel: 'Moderator', title: 'Moderator Seminar & Talkshow', site: '', ig: '',
         summary: 'Mengarahkan diskusi antara narasumber dan audiens.',
@@ -497,7 +488,9 @@
         docs: [
           { src: 'moderator-1.jpg', caption: 'Memoderatori seminar' },
           { src: 'moderator-2.jpg', caption: 'Sesi tanya jawab' },
-          { src: 'moderator-3.jpg', caption: 'Bersama narasumber' }
+          { src: 'moderator-3.jpg', caption: 'Bersama narasumber' },
+          { src: 'moderator-4.jpg', caption: 'Kegiatan moderator' },
+          { src: 'moderator-5.jpg', caption: 'Kegiatan moderator' }
         ] },
       { categoryLabel: 'Dubber & VO', title: 'Dubber & Voice Over Talent', site: '', ig: '',
         summary: 'Mengisi suara untuk kebutuhan audio dan video.',
@@ -512,95 +505,92 @@
         docs: [
           { src: 'dubber-1.jpg', caption: 'Sesi rekaman' },
           { src: 'dubber-2.jpg', caption: 'Proses dubbing' },
-          { src: 'dubber-3.jpg', caption: 'Di studio' }
+          { src: 'dubber-3.jpg', caption: 'Di studio' },
+          { src: 'dubber-4.jpg', caption: 'Proses dubbing' },
+          { src: 'dubber-5.jpg', caption: 'Proses dubbing' }
         ] }
     ];
     experiences.forEach((item, i) => { item.num = `0${i + 1}`; });
 
     const projectsGrid = document.getElementById('projectsGrid');
     const extLink = (url, label, cls) => url ? `<a href="${url}" target="_blank" rel="noopener noreferrer" class="${cls}">${label}</a>` : '';
-    experiences.forEach((item, idx) => {
+    const formats = ['jpg', 'jpeg', 'png', 'JPG'];
+
+    function makeCarousel(item) {
+      const box = document.createElement('div');
+      box.className = 'carousel';
+      box.innerHTML = `<div class="track" tabindex="0" aria-label="Foto ${item.title}"></div>
+        <button type="button" class="arrow prev" aria-label="Foto sebelumnya">&#8249;</button>
+        <button type="button" class="arrow next" aria-label="Foto berikutnya">&#8250;</button>
+        <span class="count"></span><p class="empty">Foto segera hadir</p>`;
+      const track = box.querySelector('.track');
+      const [prev, next] = box.querySelectorAll('.arrow');
+
+      function update() {
+        const shots = [...track.querySelectorAll('.shot.ready')];
+        const i = Math.min(shots.length - 1, Math.round(track.scrollLeft / (track.clientWidth || 1)));
+        box.classList.toggle('has-photo', shots.length > 0);
+        box.classList.toggle('many', shots.length > 1);
+        box.querySelector('.count').textContent = `${i + 1} / ${shots.length}`;
+        prev.disabled = i <= 0;
+        next.disabled = i >= shots.length - 1;
+      }
+
+      item.docs.forEach((d) => {
+        const shot = document.createElement('button');
+        shot.type = 'button';
+        shot.className = 'shot protect';
+        shot.setAttribute('aria-label', 'Perbesar foto: ' + d.caption);
+        const img = new Image();
+        img.alt = d.caption;
+        let f = 0;
+        img.onload = () => { shot.classList.add('ready'); update(); };
+        img.onerror = () => {
+          f += 1;
+          if (f < formats.length) img.src = d.src.replace(/\.[^.]+$/, '.' + formats[f]);
+          else { shot.remove(); update(); }
+        };
+        img.src = d.src;
+        shot.appendChild(img);
+        shot.addEventListener('click', () => openPhoto(track, img));
+        track.appendChild(shot);
+      });
+
+      const move = (step) => track.scrollBy({ left: step * track.clientWidth, behavior: 'smooth' });
+      prev.addEventListener('click', () => move(-1));
+      next.addEventListener('click', () => move(1));
+      track.addEventListener('scroll', update, { passive: true });
+      // Geser foto tidak ikut menggeser halaman.
+      ['touchstart', 'touchend'].forEach((t) => box.addEventListener(t, (e) => e.stopPropagation(), { passive: true }));
+      track.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+          e.preventDefault(); e.stopPropagation();
+          move(e.key === 'ArrowRight' ? 1 : -1);
+        }
+      });
+      update();
+      return box;
+    }
+
+    experiences.forEach((item) => {
       const url = item.site || item.ig;
       const card = document.createElement('article');
-      card.className = 'p-5 rounded-xl bg-stone-50 border border-stone-100 hover:border-primary/40 hover:bg-white hover:shadow-md transition-all flex flex-col gap-2';
+      card.className = 'exp-card rounded-xl bg-stone-50 border border-stone-100 overflow-hidden flex flex-col';
+      const videos = (item.videos || []).filter((v) => v.url);
       card.innerHTML = `
-        <span class="text-xs font-bold text-primary">${item.categoryLabel}</span>
-        <h3 class="text-base font-bold text-ink leading-snug">${url ? extLink(url, item.title, 'underline decoration-accent decoration-2 underline-offset-4 hover:text-primary') : item.title}</h3>
-        <p class="text-xs text-muted leading-relaxed">${item.summary}</p>
-        <div class="mt-auto pt-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-bold">
-          <button type="button" class="text-primary hover:underline">Lihat dokumentasi</button>
-          ${extLink(item.site, 'Situs web', 'text-muted hover:text-primary')}
-          ${extLink(item.ig, 'Instagram', 'text-muted hover:text-primary')}
+        <div class="p-5 flex flex-col gap-2 flex-1">
+          <span class="text-xs font-bold text-primary">${item.categoryLabel}</span>
+          <h3 class="text-base font-bold text-ink leading-snug">${url ? extLink(url, item.title, 'underline decoration-accent decoration-2 underline-offset-4 hover:text-primary') : item.title}</h3>
+          <p class="text-xs text-muted leading-relaxed">${item.desc}</p>
+          ${videos.length ? `<div class="video-list">${videos.map((v) => extLink(v.url, '&#9654; Tonton: ' + v.title, '')).join('')}</div>` : ''}
+          <div class="mt-auto flex flex-wrap gap-x-4 gap-y-2 text-xs font-bold">
+            ${extLink(item.site, 'Situs web', 'text-muted hover:text-primary')}
+            ${extLink(item.ig, 'Instagram', 'text-muted hover:text-primary')}
+          </div>
         </div>`;
-      card.querySelector('button').addEventListener('click', () => openModal(idx));
+      card.prepend(makeCarousel(item));
       projectsGrid.appendChild(card);
     });
-
-    const modal = document.getElementById('caseModal');
-    const backdrop = document.getElementById('modalBackdrop');
-    const dialog = document.getElementById('modalDialog');
-    const closeModalBtn = document.getElementById('closeModalBtn');
-    const modalGallery = document.getElementById('modalGallery');
-
-    // Jika .jpg tidak ada, coba akhiran lain (.jpeg, .png, huruf besar).
-    function tryNextFormat(img) {
-      const formats = ['jpg', 'jpeg', 'png', 'JPG', 'JPEG', 'PNG'];
-      const next = Number(img.dataset.format || 0) + 1;
-      if (next < formats.length) {
-        img.dataset.format = next;
-        img.src = img.getAttribute('src').replace(/\.[^.]+$/, '.' + formats[next]);
-        return;
-      }
-      img.style.display = 'none';
-      img.nextElementSibling.classList.remove('hidden');
-    }
-
-    function openModal(idx) {
-      const item = experiences[idx];
-      document.getElementById('modalNum').textContent = item.num;
-      document.getElementById('modalCategory').textContent = item.categoryLabel;
-      document.getElementById('modalTitle').textContent = item.title;
-      document.getElementById('modalDesc').textContent = item.desc;
-      document.getElementById('modalHighlights').innerHTML = item.highlights
-        .map((h) => `<li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 shrink-0"></span><span>${h}</span></li>`)
-        .join('');
-
-      modalGallery.innerHTML = item.docs.map((d) => `
-        <div class="shot protect relative aspect-[4/3] rounded-lg overflow-hidden bg-stone-200/70 border border-stone-200" tabindex="0" role="button" aria-label="Perbesar foto: ${d.caption}">
-          <img
-            src="${d.src}"
-            alt="${d.caption}"
-            class="w-full h-full object-cover"
-            onerror="tryNextFormat(this)"
-          />
-          <div class="hidden absolute inset-0 flex flex-col items-center justify-center text-center p-2 bg-stone-100">
-            <span class="text-[10px] font-semibold text-muted">Foto segera hadir</span>
-          </div>
-          <div class="absolute inset-x-0 bottom-0 px-2 py-1 bg-black/55 text-white text-[10px] truncate">${d.caption}</div>
-        </div>
-      `).join('');
-
-      const videos = (item.videos || []).filter((v) => v.url);
-      const box = document.getElementById('modalVideos');
-      box.hidden = !videos.length;
-      box.innerHTML = videos.map((v) => `<a href="${v.url}" target="_blank" rel="noopener noreferrer">&#9654; Tonton: ${v.title}</a>`).join('');
-
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      requestAnimationFrame(() => {
-        backdrop.classList.remove('opacity-0');
-        dialog.classList.remove('opacity-0', 'is-closed');
-      });
-    }
-
-    function closeModal() {
-      backdrop.classList.add('opacity-0');
-      dialog.classList.add('opacity-0', 'is-closed');
-      setTimeout(() => {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-      }, 260);
-    }
 
     /* Zoom foto */
     const lightbox = document.getElementById('lightbox');
@@ -613,17 +603,11 @@
       lbImg.alt = photos[current].alt;
       document.getElementById('lbCaption').textContent = photos[current].alt;
     }
-    function openPhoto(shot) {
-      const img = shot.querySelector('img');
-      if (!img.complete || !img.naturalWidth) return; // foto belum ada
-      photos = [...modalGallery.querySelectorAll('img')].filter((p) => p.naturalWidth);
+    function openPhoto(track, img) {
+      photos = [...track.querySelectorAll('.shot.ready img')];
       showPhoto(photos.indexOf(img));
       lightbox.showModal();
     }
-    modalGallery.addEventListener('click', (e) => { const s = e.target.closest('.shot'); if (s) openPhoto(s); });
-    modalGallery.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' && e.target.classList.contains('shot')) openPhoto(e.target);
-    });
     document.getElementById('lbClose').addEventListener('click', () => lightbox.close());
     document.getElementById('lbPrev').addEventListener('click', () => showPhoto(current - 1));
     document.getElementById('lbNext').addEventListener('click', () => showPhoto(current + 1));
@@ -638,11 +622,6 @@
     ['contextmenu', 'dragstart'].forEach((type) =>
       document.addEventListener(type, (e) => { if (e.target.closest('.protect')) e.preventDefault(); }));
 
-    closeModalBtn.addEventListener('click', closeModal);
-    backdrop.addEventListener('click', closeModal);
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
-    });
   </script>
 </body>
 </html>
