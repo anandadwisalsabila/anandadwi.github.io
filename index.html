@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ananda Dwi Salsabila — MC, Moderator, Penyiar &amp; Dubber</title>
+  <meta name="description" content="Portofolio Ananda Dwi Salsabila — Master of Ceremony, Moderator, Penyiar Radio Sinfoni FM 107.7 MHz, dan Dubber di Mataram." />
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            canvas: '#FAF7F5',
+            card: '#FFFFFF',
+            ink: '#2A191D',
+            muted: '#6E5B5F',
+            primary: {
+              DEFAULT: '#8B3A4C',
+              hover: '#712D3C',
+              soft: '#F7EAED',
+            },
+            accent: '#C48A69',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.95), transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(196, 138, 105, 0.14), transparent 45%),
+        radial-gradient(circle at 50% 0%, rgba(139, 58, 76, 0.08), transparent 50%),
+        #F5EFEA;
+      color: #2A191D;
+      -webkit-font-smoothing: antialiased;
+    }
+    @media (min-width: 768px) {
+      body { overflow: hidden; }
+    }
+    .slides-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .slide-panel {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #D6C7C2 transparent;
+    }
+    .top-nav-btn { position: relative; transition: color 0.25s ease; }
+    .top-nav-btn::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; bottom: -6px;
+      height: 2px;
+      background-color: #8B3A4C;
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.25s ease;
+    }
+    .top-nav-btn.active { color: #8B3A4C; font-weight: 700; }
+    .top-nav-btn.active::after { transform: scaleX(1); }
+    .mob-nav-btn.active { color: #8B3A4C; background-color: #F7EAED; font-weight: 700; }
+    .photo-brush {
+      background: linear-gradient(135deg, #F3DDE2 0%, #F6EAE1 55%, #E7CFD5 100%);
+      border-radius: 38% 62% 55% 45% / 48% 36% 64% 52%;
+    }
+    .modal-backdrop { transition: opacity 0.25s ease; }
+    .modal-dialog { transition: opacity 0.28s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+    .modal-dialog.is-closed { transform: translateY(18px) scale(0.98); }
+    #toast { transition: opacity 0.25s ease, transform 0.28s ease; }
+  </style>
+</head>
+<body class="font-sans flex items-center justify-center p-0 md:p-6 lg:p-10">
+
+  <div class="relative w-full h-[100dvh] md:h-[min(88vh,740px)] max-w-[1180px] bg-card md:rounded-2xl shadow-[0_30px_80px_-20px_rgba(42,25,29,0.16)] border-0 md:border border-stone-200/80 flex flex-col overflow-hidden">
+
+    <!-- ==================== HEADER / NAVIGASI ATAS ==================== -->
+    <header class="shrink-0 h-14 sm:h-16 md:h-[76px] px-4 sm:px-8 lg:px-14 flex items-center justify-between border-b border-stone-100 bg-card/95 backdrop-blur-sm z-20">
+      <button type="button" data-go-slide="0" class="flex items-center gap-2.5 group focus:outline-none">
+        <span class="px-2.5 py-1 rounded bg-primary text-white text-xs font-extrabold tracking-widest group-hover:bg-accent transition-colors">
+          ADS
+        </span>
+        <span class="hidden sm:inline text-xs font-bold tracking-[0.16em] uppercase text-ink">
+          Ananda Dwi Salsabila
+        </span>
+      </button>
+
+      <nav aria-label="Menu utama" class="hidden md:flex items-center gap-7 lg:gap-9 text-[11px] font-semibold tracking-[0.14em] uppercase text-muted">
+        <button type="button" data-go-slide="0" class="top-nav-btn active">Home</button>
+        <button type="button" data-go-slide="1" class="top-nav-btn hover:text-ink">About</button>
+        <button type="button" data-go-slide="2" class="top-nav-btn hover:text-ink">Service</button>
+        <button type="button" data-go-slide="3" class="top-nav-btn hover:text-ink">Experience</button>
+        <button type="button" data-go-slide="4" class="top-nav-btn hover:text-ink">Contact</button>
+      </nav>
+
+      <div class="flex items-center gap-3 text-[11px] font-bold tracking-wider uppercase text-muted">
+        <a href="https://instagram.com/nanddwie" target="_blank" rel="noopener noreferrer" class="hover:text-primary transition-colors">IG</a>
+        <a href="https://wa.me/6287837731513" target="_blank" rel="noopener noreferrer" class="hover:text-primary transition-colors">WA</a>
+      </div>
+    </header>
+
+    <!-- ==================== VIEWPORT SLIDE HORIZONTAL ==================== -->
+    <main class="relative flex-1 overflow-hidden">
+      <div id="slidesTrack" class="slides-track">
+
+        <!-- ==================== SLIDE 0: HOME ==================== -->
+        <section class="slide-panel px-5 sm:px-10 lg:px-16 py-6 md:py-0 flex items-start md:items-center">
+          <div class="w-full max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 items-center pb-6 md:pb-0">
+            <div class="md:col-span-6 lg:col-span-7 order-2 md:order-1 text-center md:text-left">
+              <div class="flex items-center justify-center md:justify-start gap-3 mb-3 md:mb-4">
+                <span class="w-7 h-[2px] bg-stone-300"></span>
+                <span class="text-[11px] font-bold tracking-[0.22em] uppercase text-muted">Hello</span>
+              </div>
+              <h1 class="text-3xl sm:text-5xl lg:text-[3.2rem] font-extrabold tracking-tight text-ink leading-[1.12] mb-4 md:mb-5">
+                I’m <span class="text-primary">Ananda Dwi</span> Salsabila
+              </h1>
+              <p class="text-[13px] sm:text-[15px] text-muted leading-[1.8] max-w-lg mx-auto md:mx-0 mb-6 md:mb-8">
+                Master of Ceremony, Moderator, Penyiar <strong class="text-ink font-semibold">Radio Sinfoni FM 107.7 MHz</strong>, dan Dubber yang berdomisili di <strong class="text-ink font-semibold">Mataram</strong>.
+              </p>
+              <div class="flex flex-wrap items-center justify-center md:justify-start gap-2.5 sm:gap-3">
+                <button type="button" data-go-slide="3" class="px-6 sm:px-7 py-3 sm:py-3.5 rounded-sm bg-primary text-white text-[11px] font-bold tracking-[0.16em] uppercase hover:bg-primary-hover shadow-[0_10px_24px_-6px_rgba(139,58,76,0.4)] active:scale-[0.98] transition-all">
+                  Lihat Pengalaman
+                </button>
+                <button type="button" data-go-slide="4" class="px-5 sm:px-6 py-3 sm:py-3.5 rounded-sm border border-stone-200 text-ink text-[11px] font-bold tracking-[0.16em] uppercase hover:border-primary hover:text-primary active:scale-[0.98] transition-all">
+                  Hubungi Saya
+                </button>
+              </div>
+            </div>
+
+            <div class="md:col-span-6 lg:col-span-5 order-1 md:order-2 flex flex-col items-center md:items-end relative">
+              <div class="relative w-[190px] sm:w-[250px] lg:w-[300px] aspect-[4/5] flex items-end justify-center">
+                <div class="photo-brush absolute inset-x-2 top-8 bottom-0 -z-0 opacity-90"></div>
+                <div class="relative z-10 w-[92%] h-[98%] flex items-end justify-center">
+                  <img
+                    id="portraitImg"
+                    src="foto-ananda.png"
+                    alt="Foto profil Ananda Dwi Salsabila"
+                    class="w-full h-full object-contain object-bottom drop-shadow-[0_18px_28px_rgba(42,25,29,0.18)]"
+                    onerror="this.style.display='none'; document.getElementById('portraitFallback').classList.remove('hidden');"
+                  />
+                  <div id="portraitFallback" class="hidden absolute inset-0 flex flex-col items-center justify-center text-center p-4">
+                    <div class="w-16 h-16 rounded-full bg-primary-soft text-primary font-extrabold text-xl flex items-center justify-center mb-3 shadow-sm">ADS</div>
+                    <p class="text-sm font-bold text-ink">Ananda Dwi Salsabila</p>
+                    <p class="text-[11px] text-muted mt-1 leading-relaxed">Upload file <strong>foto-ananda.png</strong> (PNG transparan)</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 1: ABOUT ==================== -->
+        <section class="slide-panel px-5 sm:px-10 lg:px-16 py-6 md:py-0 flex items-start md:items-center">
+          <div class="w-full max-w-5xl mx-auto pb-6 md:pb-0">
+            <div class="flex items-center gap-3 mb-2 md:mb-3">
+              <span class="w-7 h-[2px] bg-primary"></span>
+              <span class="text-[11px] font-bold tracking-[0.22em] uppercase text-primary">About Me</span>
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-ink tracking-tight mb-6">
+              Tentang <span class="text-primary">Saya</span>
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+              <div class="md:col-span-7 space-y-4">
+                <p class="text-sm sm:text-[15px] text-muted leading-[1.85]">
+                  Mahasiswa UIN Mataram yang aktif di dunia <strong class="text-ink font-semibold">broadcasting</strong> dan <strong class="text-ink font-semibold">public speaking</strong>. Saat ini aktif menjadi penyiar di <strong class="text-ink font-semibold">Radio Sinfoni FM 107.7 MHz</strong> serta berpengalaman sebagai Master of Ceremony, Moderator, dan Dubber / Voice Over Talent.
+                </p>
+                <p class="text-sm sm:text-[15px] text-muted leading-[1.85]">
+                  Selain tampil di atas panggung dan ruang siaran, saya juga aktif berorganisasi di <strong class="text-ink font-semibold">Himpunan Mahasiswa</strong> dan komunitas penerima beasiswa Bank Indonesia (<strong class="text-ink font-semibold">GenBI</strong>) di Mataram.
+                </p>
+              </div>
+              <div class="md:col-span-5 grid grid-cols-2 gap-3">
+                <div class="p-4 rounded-xl bg-stone-50 border border-stone-100">
+                  <p class="text-[10px] font-bold uppercase tracking-wider text-muted mb-1">Peran Utama</p>
+                  <p class="text-sm font-bold text-ink">MC, Moderator, Penyiar &amp; Dubber</p>
+                </div>
+                <div class="p-4 rounded-xl bg-stone-50 border border-stone-100">
+                  <p class="text-[10px] font-bold uppercase tracking-wider text-muted mb-1">Domisili</p>
+                  <p class="text-sm font-bold text-primary">Mataram</p>
+                </div>
+                <div class="col-span-2 p-4 rounded-xl bg-primary-soft border border-primary/15">
+                  <p class="text-[10px] font-bold uppercase tracking-wider text-primary mb-1">Radio Aktif</p>
+                  <p class="text-sm font-bold text-ink">Radio Sinfoni FM 107.7 MHz UIN Mataram</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 2: SERVICE ==================== -->
+        <section class="slide-panel px-5 sm:px-10 lg:px-16 py-6 md:py-0 flex items-start md:items-center">
+          <div class="w-full max-w-5xl mx-auto pb-6 md:pb-0">
+            <div class="flex items-center gap-3 mb-2 md:mb-3">
+              <span class="w-7 h-[2px] bg-primary"></span>
+              <span class="text-[11px] font-bold tracking-[0.22em] uppercase text-primary">Services &amp; Skills</span>
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-ink tracking-tight mb-6">
+              Layanan &amp; <span class="text-primary">Keahlian Utama</span>
+            </h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+              <div class="p-5 rounded-2xl bg-stone-50 border border-stone-100 hover:border-primary/40 hover:bg-white hover:shadow-lg transition-all">
+                <span class="inline-block text-xs font-extrabold text-primary mb-2.5">01</span>
+                <h3 class="text-base font-bold text-ink mb-2">MC Formal &amp; Non Formal</h3>
+                <p class="text-xs text-muted leading-relaxed">Memandu acara resmi, seremonial, kegiatan kampus, hingga hiburan dengan pembawaan rapi dan interaktif.</p>
+              </div>
+              <div class="p-5 rounded-2xl bg-stone-50 border border-stone-100 hover:border-primary/40 hover:bg-white hover:shadow-lg transition-all">
+                <span class="inline-block text-xs font-extrabold text-primary mb-2.5">02</span>
+                <h3 class="text-base font-bold text-ink mb-2">Moderator Seminar / Talkshow</h3>
+                <p class="text-xs text-muted leading-relaxed">Mengatur alur diskusi, menjembatani pembicara dan audiens, serta menjaga dinamika acara tetap hidup.</p>
+              </div>
+              <div class="p-5 rounded-2xl bg-stone-50 border border-stone-100 hover:border-primary/40 hover:bg-white hover:shadow-lg transition-all">
+                <span class="inline-block text-xs font-extrabold text-primary mb-2.5">03</span>
+                <h3 class="text-base font-bold text-ink mb-2">Penyiar / Announcer</h3>
+                <p class="text-xs text-muted leading-relaxed">Siaran radio, podcast, dan live event dengan gaya komunikasi hangat, artikulatif, dan mudah terhubung.</p>
+              </div>
+              <div class="p-5 rounded-2xl bg-stone-50 border border-stone-100 hover:border-primary/40 hover:bg-white hover:shadow-lg transition-all">
+                <span class="inline-block text-xs font-extrabold text-primary mb-2.5">04</span>
+                <h3 class="text-base font-bold text-ink mb-2">Pengisi Suara / Dubber</h3>
+                <p class="text-xs text-muted leading-relaxed">Voice over dan dubbing untuk iklan, video profil, narasi konten media sosial, serta kebutuhan audio branding.</p>
+              </div>
+            </div>
+
+            <div class="bg-stone-50/80 border border-stone-100 rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3.5">
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span class="text-ink">Master of Ceremony &amp; Public Speaking</span>
+                  <span class="text-primary">95%</span>
+                </div>
+                <div class="h-2 rounded-full bg-stone-200 overflow-hidden">
+                  <div class="h-full rounded-full bg-primary" style="width: 95%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span class="text-ink">Moderator Seminar / Talkshow</span>
+                  <span class="text-primary">92%</span>
+                </div>
+                <div class="h-2 rounded-full bg-stone-200 overflow-hidden">
+                  <div class="h-full rounded-full bg-primary" style="width: 92%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span class="text-ink">Penyiar Radio (Sinfoni FM 107.7 MHz)</span>
+                  <span class="text-primary">93%</span>
+                </div>
+                <div class="h-2 rounded-full bg-stone-200 overflow-hidden">
+                  <div class="h-full rounded-full bg-primary" style="width: 93%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span class="text-ink">Dubber / Voice Over</span>
+                  <span class="text-primary">90%</span>
+                </div>
+                <div class="h-2 rounded-full bg-stone-200 overflow-hidden">
+                  <div class="h-full rounded-full bg-primary" style="width: 90%"></div>
+                </div>
+              </div>
+              <div class="sm:col-span-2">
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span class="text-ink">Video Editing</span>
+                  <span class="text-primary">82%</span>
+                </div>
+                <div class="h-2 rounded-full bg-stone-200 overflow-hidden">
+                  <div class="h-full rounded-full bg-primary" style="width: 82%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 3: EXPERIENCE & DOKUMENTASI ==================== -->
+        <section class="slide-panel px-5 sm:px-10 lg:px-16 py-6 md:py-0 flex items-start md:items-center">
+          <div class="w-full max-w-5xl mx-auto pb-6 md:pb-0">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+              <div>
+                <div class="flex items-center gap-3 mb-2">
+                  <span class="w-7 h-[2px] bg-primary"></span>
+                  <span class="text-[11px] font-bold tracking-[0.22em] uppercase text-primary">Experience &amp; Gallery</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">
+                  Pengalaman &amp; <span class="text-primary">Dokumentasi</span>
+                </h2>
+              </div>
+              <p class="text-xs text-muted">Klik kartu untuk melihat detail &amp; foto dokumentasi kegiatan.</p>
+            </div>
+
+            <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 4: CONTACT ==================== -->
+        <section class="slide-panel px-5 sm:px-10 lg:px-16 py-6 md:py-0 flex items-start md:items-center">
+          <div class="w-full max-w-4xl mx-auto pb-6 md:pb-0">
+            <div class="rounded-2xl bg-[#2A191D] text-white p-6 sm:p-12 md:p-14 text-center relative overflow-hidden">
+              <div class="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-accent/25 blur-3xl"></div>
+              <div class="relative z-10">
+                <p class="text-[11px] font-bold tracking-[0.22em] uppercase text-accent mb-3">Contact Me</p>
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
+                  Tertarik bekerja sama untuk acara atau proyek audio Anda?
+                </h2>
+                <p class="text-sm sm:text-base text-stone-300 max-w-lg mx-auto leading-relaxed mb-8">
+                  Tersedia untuk kebutuhan MC acara, pengisian suara (Voice Over), host talkshow, maupun kolaborasi penyiaran di Mataram dan sekitarnya.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                  <a href="https://wa.me/6287837731513?text=Halo%20Ananda%20Dwi%20Salsabila%2C%20saya%20melihat%20portofolio%20dan%20ingin%20berdiskusi%20mengenai%20kerja%20sama." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-7 py-3.5 rounded-sm bg-accent text-white text-xs font-bold tracking-[0.14em] uppercase hover:opacity-90 transition-opacity">
+                    Hubungi via WhatsApp
+                  </a>
+                  <a href="https://instagram.com/nanddwie" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-7 py-3.5 rounded-sm border border-white/25 bg-white/10 text-white text-xs font-bold tracking-[0.14em] uppercase hover:bg-white/20 transition-colors">
+                    Instagram @nanddwie
+                  </a>
+                  <button type="button" data-copy-email="salsabilaananda1325@gmail.com" class="w-full sm:w-auto px-7 py-3.5 rounded-sm border border-white/25 bg-white/10 text-white text-xs font-bold tracking-[0.14em] uppercase hover:bg-white/20 transition-colors">
+                    Salin Email
+                  </button>
+                </div>
+                <p class="mt-6 text-xs text-stone-300">
+                  Mataram, NTB &bull; WA: 087837731513 &bull; IG: @nanddwie &bull; salsabilaananda1325@gmail.com
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- ==================== FOOTER KONTROL SLIDE (DESKTOP) ==================== -->
+    <footer class="hidden md:flex shrink-0 h-12 px-8 lg:px-14 border-t border-stone-100 items-center justify-between text-[11px] font-semibold text-muted bg-card">
+      <span id="slideCounter">01 / 05 — HOME</span>
+      <div class="flex items-center gap-2">
+        <button type="button" id="prevSlideBtn" class="px-3 py-1 rounded border border-stone-200 hover:border-primary hover:text-primary transition-colors">&larr; Prev</button>
+        <button type="button" id="nextSlideBtn" class="px-3 py-1 rounded border border-stone-200 hover:border-primary hover:text-primary transition-colors">Next &rarr;</button>
+      </div>
+    </footer>
+
+    <!-- ==================== BOTTOM NAV (KHUSUS HP) ==================== -->
+    <nav aria-label="Navigasi seluler" class="md:hidden shrink-0 px-2 py-2 border-t border-stone-200 bg-white/95 backdrop-blur-md grid grid-cols-5 gap-1 z-30">
+      <button type="button" data-go-slide="0" class="mob-nav-btn active py-2 rounded-lg text-[10px] font-semibold text-muted transition-colors">Home</button>
+      <button type="button" data-go-slide="1" class="mob-nav-btn py-2 rounded-lg text-[10px] font-semibold text-muted transition-colors">About</button>
+      <button type="button" data-go-slide="2" class="mob-nav-btn py-2 rounded-lg text-[10px] font-semibold text-muted transition-colors">Service</button>
+      <button type="button" data-go-slide="3" class="mob-nav-btn py-2 rounded-lg text-[10px] font-semibold text-muted transition-colors">Work</button>
+      <button type="button" data-go-slide="4" class="mob-nav-btn py-2 rounded-lg text-[10px] font-semibold text-muted transition-colors">Contact</button>
+    </nav>
+
+  </div>
+
+  <!-- ==================== MODAL DETAIL PENGALAMAN & GALERI DOKUMENTASI ==================== -->
+  <div id="caseModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true">
+    <div id="modalBackdrop" class="modal-backdrop absolute inset-0 bg-stone-900/50 backdrop-blur-sm opacity-0"></div>
+    <div id="modalDialog" class="modal-dialog is-closed relative w-full max-w-2xl rounded-2xl bg-white border border-stone-200 shadow-2xl opacity-0 overflow-hidden max-h-[88vh] flex flex-col">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-stone-100">
+        <div>
+          <span id="modalNum" class="text-xs font-extrabold text-primary mr-2"></span>
+          <span id="modalCategory" class="text-[11px] font-bold uppercase tracking-wider text-muted"></span>
+        </div>
+        <button id="closeModalBtn" type="button" class="w-8 h-8 rounded-full border border-stone-200 text-muted hover:text-ink hover:border-primary flex items-center justify-center">&times;</button>
+      </div>
+      <div class="p-6 overflow-y-auto space-y-5">
+        <div>
+          <h3 id="modalTitle" class="text-xl font-extrabold text-ink mb-2"></h3>
+          <p id="modalDesc" class="text-sm text-muted leading-relaxed"></p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-stone-50 border border-stone-100">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-primary mb-3">Dokumentasi Kegiatan</p>
+          <div id="modalGallery" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-primary-soft border border-primary/15">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-primary mb-2">Peran &amp; Poin Utama</p>
+          <ul id="modalHighlights" class="space-y-1.5 text-sm text-ink"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST ==================== -->
+  <div id="toast" class="fixed bottom-20 md:bottom-8 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3">
+    <div class="px-4 py-2 rounded-full bg-stone-900 text-white text-xs font-semibold shadow-lg">
+      <span id="toastText">Berhasil</span>
+    </div>
+  </div>
+
+  <script>
+    const slideLabels = ['HOME', 'ABOUT', 'SERVICE', 'EXPERIENCE', 'CONTACT'];
+    let currentSlide = 0;
+    const totalSlides = slideLabels.length;
+
+    const slidesTrack = document.getElementById('slidesTrack');
+    const topNavBtns = document.querySelectorAll('.top-nav-btn');
+    const mobNavBtns = document.querySelectorAll('.mob-nav-btn');
+    const slideCounter = document.getElementById('slideCounter');
+    const prevSlideBtn = document.getElementById('prevSlideBtn');
+    const nextSlideBtn = document.getElementById('nextSlideBtn');
+
+    function goToSlide(index) {
+      currentSlide = (index + totalSlides) % totalSlides;
+      slidesTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+      topNavBtns.forEach((btn, i) => btn.classList.toggle('active', i === currentSlide));
+      mobNavBtns.forEach((btn, i) => btn.classList.toggle('active', i === currentSlide));
+      if (slideCounter) {
+        slideCounter.textContent = `0${currentSlide + 1} / 0${totalSlides} — ${slideLabels[currentSlide]}`;
+      }
+    }
+
+    document.querySelectorAll('[data-go-slide]').forEach((btn) => {
+      btn.addEventListener('click', () => goToSlide(Number(btn.dataset.goSlide)));
+    });
+    if (prevSlideBtn) prevSlideBtn.addEventListener('click', () => goToSlide(currentSlide - 1));
+    if (nextSlideBtn) nextSlideBtn.addEventListener('click', () => goToSlide(currentSlide + 1));
+
+    document.addEventListener('keydown', (e) => {
+      if (!document.getElementById('caseModal').classList.contains('hidden')) return;
+      if (e.key === 'ArrowRight') goToSlide(currentSlide + 1);
+      if (e.key === 'ArrowLeft') goToSlide(currentSlide - 1);
+    });
+
+    let touchStartX = 0;
+    let touchStartY = 0;
+    slidesTrack.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+    slidesTrack.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      const dy = e.changedTouches[0].screenY - touchStartY;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0 && currentSlide < totalSlides - 1) goToSlide(currentSlide + 1);
+        if (dx > 0 && currentSlide > 0) goToSlide(currentSlide - 1);
+      }
+    }, { passive: true });
+
+    const toast = document.getElementById('toast');
+    const toastText = document.getElementById('toastText');
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastText.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('opacity-0', 'translate-y-3'), 2200);
+    }
+
+    document.querySelectorAll('[data-copy-email]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const email = btn.dataset.copyEmail;
+        const el = document.createElement('textarea');
+        el.value = email;
+        el.style.position = 'fixed';
+        el.style.opacity = '0';
+        document.body.appendChild(el);
+        el.select();
+        try {
+          document.execCommand('copy');
+          showToast(`Disalin: ${email}`);
+        } catch (err) {
+          showToast('Gagal menyalin email');
+        } finally {
+          document.body.removeChild(el);
+        }
+      });
+    });
+
+    const experiences = [
+      {
+        num: '01',
+        categoryLabel: 'MC & VO',
+        title: 'Master of Ceremony & Voice Over Talent',
+        summary: 'Membawakan berbagai acara formal maupun semi-formal serta mengisi suara untuk kebutuhan audio dan video.',
+        desc: 'Berpengalaman mengatur tempo acara, menjaga interaksi audiens, serta memproduksi rekaman suara dengan intonasi dan artikulasi yang jelas sesuai karakter pesan.',
+        highlights: [
+          'Berpengalaman memandu acara formal, seminar, dan kegiatan komunitas',
+          'Mampu menyesuaikan gaya bicara dan intonasi untuk Voice Over',
+          'Siap berkolaborasi dengan tim penyelenggara maupun brand'
+        ],
+        docs: [
+          { src: 'dok-mc-1.jpg', caption: 'Dokumentasi MC Acara' },
+          { src: 'dok-vo-1.jpg', caption: 'Sesi Rekaman Voice Over' }
+        ]
+      },
+      {
+        num: '02',
+        categoryLabel: 'Penyiaran',
+        title: 'Radio Sinfoni FM 107.7 MHz',
+        summary: 'Penyiar aktif yang mengasah komunikasi audio, penulisan naskah siaran, dan improvisasi siaran langsung.',
+        desc: 'Terbiasa membawakan program siaran dengan pembawaan hangat, informatif, dan terstruktur bersama Radio Sinfoni FM 107.7 MHz UIN Mataram.',
+        highlights: [
+          'Siaran rutin dan pengelolaan alur obrolan on-air',
+          'Penyusunan skrip siaran dan pemilihan topik menarik',
+          'Koordinasi solid bersama tim produser dan operator'
+        ],
+        docs: [
+          { src: 'dok-radio-1.jpg', caption: 'On-Air di Radio Sinfoni FM 107.7 MHz' }
+        ]
+      },
+      {
+        num: '03',
+        categoryLabel: 'Komunitas Beasiswa BI',
+        title: 'GenBI (Generasi Baru Indonesia)',
+        summary: 'Aktif berpartisipasi dalam komunitas penerima beasiswa Bank Indonesia.',
+        desc: 'Terlibat dalam berbagai kegiatan edukasi, pengabdian, dan pengembangan kepemimpinan bersama anggota GenBI di wilayah Mataram.',
+        highlights: [
+          'Bagian dari komunitas penerima beasiswa Bank Indonesia',
+          'Mengasah kemampuan komunikasi publik dan jejaring',
+          'Mendukung kegiatan sosial serta edukasi literasi'
+        ],
+        docs: [
+          { src: 'dok-genbi-1.jpg', caption: 'Kegiatan Komunitas GenBI' }
+        ]
+      },
+      {
+        num: '04',
+        categoryLabel: 'Organisasi Kampus',
+        title: 'Himpunan Mahasiswa',
+        summary: 'Berperan aktif dalam kegiatan keorganisasian dan kerja sama tim di lingkungan kampus.',
+        desc: 'Menjadi bagian dari Himpunan Mahasiswa yang melatih kedisiplinan, koordinasi antar divisi, serta kemampuan berbicara di forum resmi maupun non-formal.',
+        highlights: [
+          'Terbiasa bekerja dalam tim kepanitiaan',
+          'Menjaga komunikasi aktif antar anggota dan peserta',
+          'Mendukung kelancaran acara internal maupun eksternal'
+        ],
+        docs: [
+          { src: 'dok-hima-1.jpg', caption: 'Dokumentasi Himpunan Mahasiswa' }
+        ]
+      }
+    ];
+
+    const projectsGrid = document.getElementById('projectsGrid');
+    experiences.forEach((item, idx) => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'text-left p-5 rounded-xl bg-stone-50 border border-stone-100 hover:border-primary/40 hover:bg-white hover:shadow-md transition-all flex flex-col gap-2';
+      card.innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-extrabold text-primary">${item.num} &bull; ${item.categoryLabel}</span>
+          <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-primary-soft text-primary">${item.docs.length} Foto</span>
+        </div>
+        <h3 class="text-base font-bold text-ink">${item.title}</h3>
+        <p class="text-xs text-muted leading-relaxed">${item.summary}</p>
+      `;
+      card.addEventListener('click', () => openModal(idx));
+      projectsGrid.appendChild(card);
+    });
+
+    const modal = document.getElementById('caseModal');
+    const backdrop = document.getElementById('modalBackdrop');
+    const dialog = document.getElementById('modalDialog');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const modalGallery = document.getElementById('modalGallery');
+
+    function openModal(idx) {
+      const item = experiences[idx];
+      document.getElementById('modalNum').textContent = item.num;
+      document.getElementById('modalCategory').textContent = item.categoryLabel;
+      document.getElementById('modalTitle').textContent = item.title;
+      document.getElementById('modalDesc').textContent = item.desc;
+      document.getElementById('modalHighlights').innerHTML = item.highlights
+        .map((h) => `<li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 shrink-0"></span><span>${h}</span></li>`)
+        .join('');
+
+      modalGallery.innerHTML = item.docs.map((d) => `
+        <div class="relative aspect-[4/3] rounded-lg overflow-hidden bg-stone-200/70 border border-stone-200">
+          <img
+            src="${d.src}"
+            alt="${d.caption}"
+            class="w-full h-full object-cover"
+            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+          />
+          <div class="hidden absolute inset-0 flex flex-col items-center justify-center text-center p-2 bg-stone-100">
+            <span class="text-[10px] font-bold text-primary">Foto Belum Diunggah</span>
+            <span class="text-[9px] text-muted mt-0.5">${d.src}</span>
+          </div>
+          <div class="absolute inset-x-0 bottom-0 px-2 py-1 bg-black/55 text-white text-[10px] truncate">${d.caption}</div>
+        </div>
+      `).join('');
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      requestAnimationFrame(() => {
+        backdrop.classList.remove('opacity-0');
+        dialog.classList.remove('opacity-0', 'is-closed');
+      });
+    }
+
+    function closeModal() {
+      backdrop.classList.add('opacity-0');
+      dialog.classList.add('opacity-0', 'is-closed');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }, 260);
+    }
+
+    closeModalBtn.addEventListener('click', closeModal);
+    backdrop.addEventListener('click', closeModal);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+    });
+  </script>
+</body>
+</html>
