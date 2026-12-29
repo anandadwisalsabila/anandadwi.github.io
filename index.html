@@ -161,6 +161,281 @@
       color: #E3B598;
       opacity: 0.9;
     }
+    
+    /* ==================== ANIMASI RINGAN (HOME -> CONTACT) ==================== */
+    @keyframes fadeUpIn {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+    @keyframes brushDrift {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.035) rotate(1.5deg); }
+    }
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-120%) skewX(-20deg); }
+      100% { transform: translateX(220%) skewX(-20deg); }
+    }
+    @keyframes wavePulse {
+      0%, 100% { transform: scaleY(0.45); opacity: 0.7; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+
+    /* Staggered reveal per slide saat slide aktif */
+    .slide-panel .anim-item {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .slide-panel.is-active .anim-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .slide-panel.is-active .anim-d1 { transition-delay: 0.06s; }
+    .slide-panel.is-active .anim-d2 { transition-delay: 0.14s; }
+    .slide-panel.is-active .anim-d3 { transition-delay: 0.22s; }
+    .slide-panel.is-active .anim-d4 { transition-delay: 0.30s; }
+    .slide-panel.is-active .anim-d5 { transition-delay: 0.38s; }
+
+    /* Home: foto mengambang & brush bergerak pelan */
+    .home-photo-float { animation: floatSoft 5.5s ease-in-out infinite; }
+    .photo-brush { animation: brushDrift 8s ease-in-out infinite; }
+
+    /* Home: tombol utama kilau halus saat hover */
+    .btn-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-shimmer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.32), transparent);
+      transform: translateX(-120%) skewX(-20deg);
+      pointer-events: none;
+    }
+    .btn-shimmer:hover::after {
+      animation: shimmerSweep 0.75s ease forwards;
+    }
+
+    /* Home: live audio wave badge + rotating role */
+    .role-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.4rem 0.85rem;
+      border-radius: 9999px;
+      background: #F7EAED;
+      border: 1px solid rgba(139, 58, 76, 0.18);
+      color: #8B3A4C;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .mini-wave {
+      display: inline-flex;
+      align-items: center;
+      gap: 2.5px;
+      height: 14px;
+    }
+    .mini-wave span {
+      display: block;
+      width: 2.5px;
+      height: 100%;
+      border-radius: 99px;
+      background: #8B3A4C;
+      transform-origin: center;
+      animation: wavePulse 1.1s ease-in-out infinite;
+    }
+    .mini-wave span:nth-child(2) { animation-delay: 0.18s; }
+    .mini-wave span:nth-child(3) { animation-delay: 0.36s; }
+    .mini-wave span:nth-child(4) { animation-delay: 0.22s; }
+    #rotatingRole {
+      transition: opacity 0.28s ease, transform 0.28s ease;
+      display: inline-block;
+    }
+    #rotatingRole.is-switching {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+
+    /* Efek hover halus pada kartu Experience */
+    .exp-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .exp-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px -12px rgba(42, 25, 29, 0.16);
+      border-color: rgba(139, 58, 76, 0.32);
+    }
+
+    /* Animasi pelan bar waveform di kartu Dubber */
+    .vo-visual .wave span {
+      transform-origin: center;
+      animation: wavePulse 1.6s ease-in-out infinite;
+    }
+    .vo-visual .wave span:nth-child(2) { animation-delay: 0.15s; }
+    .vo-visual .wave span:nth-child(3) { animation-delay: 0.3s; }
+    .vo-visual .wave span:nth-child(4) { animation-delay: 0.45s; }
+    .vo-visual .wave span:nth-child(5) { animation-delay: 0.2s; }
+    .vo-visual .wave span:nth-child(6) { animation-delay: 0.35s; }
+    .vo-visual .wave span:nth-child(7) { animation-delay: 0.5s; }
+    .vo-visual .wave span:nth-child(8) { animation-delay: 0.25s; }
+    .vo-visual .wave span:nth-child(9) { animation-delay: 0.4s; }
+
+    
+    /* ==================== EFEK TAMBAHAN (ABOUT, SERVICE, EXPERIENCE, CONTACT) ==================== */
+    @keyframes lineGrow {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    @keyframes glowFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.7; }
+      50% { transform: translate(-18px, 14px) scale(1.12); opacity: 1; }
+    }
+    @keyframes cardPopIn {
+      from { opacity: 0; transform: translateY(20px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes shimmerSweepSlow {
+      0% { transform: translateX(-140%) skewX(-20deg); }
+      100% { transform: translateX(260%) skewX(-20deg); }
+    }
+
+    /* Garis aksen kecil di kiri heading ikut memanjang mulus saat slide dibuka */
+    .slide-panel .h-\[2px\].bg-primary {
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;
+    }
+    .slide-panel.is-active .h-\[2px\].bg-primary {
+      transform: scaleX(1);
+    }
+
+    /* ABOUT: animasi berurutan pada kartu info kanan & efek hover mengangkat */
+    .about-stat {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+    .about-stat:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px -10px rgba(139, 58, 76, 0.22);
+      border-color: rgba(139, 58, 76, 0.35);
+    }
+
+    /* SERVICE: kartu muncul berurutan (staggered pop) + garis aksen bawah saat hover */
+    .service-card {
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(20px) scale(0.97);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease, background-color 0.28s ease;
+    }
+    .slide-panel.is-active .service-card {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .slide-panel.is-active .service-card:nth-child(1) { transition-delay: 0.12s; }
+    .slide-panel.is-active .service-card:nth-child(2) { transition-delay: 0.20s; }
+    .slide-panel.is-active .service-card:nth-child(3) { transition-delay: 0.28s; }
+    .slide-panel.is-active .service-card:nth-child(4) { transition-delay: 0.36s; }
+    .service-card::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #8B3A4C, #C48A69);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .service-card:hover {
+      transform: translateY(-5px) !important;
+    }
+    .service-card:hover::after {
+      transform: scaleX(1);
+    }
+    .service-card:hover .service-num {
+      transform: scale(1.12);
+      color: #C48A69;
+    }
+    .service-num {
+      display: inline-block;
+      transition: transform 0.25s ease, color 0.25s ease;
+    }
+
+    /* EXPERIENCE: kartu muncul berurutan + zoom foto halus saat hover */
+    .exp-card {
+      opacity: 0;
+      transform: translateY(22px) scale(0.97);
+      transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+    .slide-panel.is-active .exp-card {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .slide-panel.is-active .exp-card:nth-child(1) { transition-delay: 0.10s; }
+    .slide-panel.is-active .exp-card:nth-child(2) { transition-delay: 0.18s; }
+    .slide-panel.is-active .exp-card:nth-child(3) { transition-delay: 0.26s; }
+    .slide-panel.is-active .exp-card:nth-child(4) { transition-delay: 0.34s; }
+    .slide-panel.is-active .exp-card:nth-child(5) { transition-delay: 0.42s; }
+    .exp-card:hover {
+      transform: translateY(-6px) !important;
+      transition-delay: 0s !important;
+    }
+    .exp-card .carousel .shot img {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .exp-card:hover .carousel .shot img {
+      transform: scale(1.045);
+    }
+
+    /* CONTACT: cahaya latar bergerak pelan + shimmer pada tombol WhatsApp */
+    .contact-glow {
+      animation: glowFloat 9s ease-in-out infinite;
+    }
+    .contact-cta {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.22s ease, opacity 0.22s ease, box-shadow 0.22s ease;
+    }
+    .contact-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px -8px rgba(196, 138, 105, 0.55);
+    }
+    .contact-cta::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
+      transform: translateX(-140%) skewX(-20deg);
+      pointer-events: none;
+    }
+    .contact-cta:hover::after {
+      animation: shimmerSweepSlow 0.8s ease forwards;
+    }
+
+    /* Hormati pengaturan reduced motion pengguna */
+    @media (prefers-reduced-motion: reduce) {
+      .slide-panel .anim-item,
+      .home-photo-float,
+      .photo-brush,
+      .mini-wave span,
+      .vo-visual .wave span,
+      .btn-shimmer::after {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+
     #projectsGrid { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
     #projectsGrid .exp-card { width: 100%; }
     @media (min-width: 768px) { #projectsGrid .exp-card { width: calc((100% - 1rem) / 2); } }
@@ -204,14 +479,20 @@
         <section class="slide-panel px-5 sm:px-10 lg:px-16 py-6 md:py-8 flex items-start">
           <div class="w-full max-w-5xl m-auto grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 items-center pb-6 md:pb-0">
             <div class="md:col-span-6 lg:col-span-7 order-2 md:order-1 text-center md:text-left">
-              <h1 class="text-3xl sm:text-5xl lg:text-[3.2rem] font-extrabold tracking-tight text-ink leading-[1.12] mb-4 md:mb-5">
+              <div class="anim-item anim-d1 flex justify-center md:justify-start">
+                <span class="role-badge">
+                  <span class="mini-wave" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+                  <span id="rotatingRole">Master of Ceremony</span>
+                </span>
+              </div>
+              <h1 class="anim-item anim-d2 text-3xl sm:text-5xl lg:text-[3.2rem] font-extrabold tracking-tight text-ink leading-[1.12] mb-4 md:mb-5">
                 I’m <span class="text-primary">Ananda Dwi</span> Salsabila
               </h1>
-              <p class="text-[13px] sm:text-[15px] text-muted leading-[1.8] max-w-lg mx-auto md:mx-0 mb-6 md:mb-8">
+              <p class="anim-item anim-d3 text-[13px] sm:text-[15px] text-muted leading-[1.8] max-w-lg mx-auto md:mx-0 mb-6 md:mb-8">
                 Master of Ceremony, Moderator, Penyiar, dan Voice Over Talent. Menghadirkan pembawaan acara yang terstruktur, komunikatif, serta penyampaian pesan yang jelas dan berkesan.
               </p>
-              <div class="flex flex-wrap items-center justify-center md:justify-start gap-2.5 sm:gap-3">
-                <button type="button" data-go-slide="3" class="px-6 sm:px-7 py-3 sm:py-3.5 rounded-sm bg-primary text-white text-[11px] font-bold tracking-[0.16em] uppercase hover:bg-primary-hover shadow-[0_10px_24px_-6px_rgba(139,58,76,0.4)] active:scale-[0.98] transition-all">
+              <div class="anim-item anim-d4 flex flex-wrap items-center justify-center md:justify-start gap-2.5 sm:gap-3">
+                <button type="button" data-go-slide="3" class="btn-shimmer px-6 sm:px-7 py-3 sm:py-3.5 rounded-sm bg-primary text-white text-[11px] font-bold tracking-[0.16em] uppercase hover:bg-primary-hover shadow-[0_10px_24px_-6px_rgba(139,58,76,0.4)] active:scale-[0.98] transition-all">
                   Lihat Pengalaman
                 </button>
                 <button type="button" data-go-slide="4" class="px-5 sm:px-6 py-3 sm:py-3.5 rounded-sm border border-stone-200 text-ink text-[11px] font-bold tracking-[0.16em] uppercase hover:border-primary hover:text-primary active:scale-[0.98] transition-all">
@@ -220,10 +501,10 @@
               </div>
             </div>
 
-            <div class="md:col-span-6 lg:col-span-5 order-1 md:order-2 flex flex-col items-center md:items-end relative">
+            <div class="anim-item anim-d2 md:col-span-6 lg:col-span-5 order-1 md:order-2 flex flex-col items-center md:items-end relative">
               <div class="relative w-[190px] sm:w-[250px] lg:w-[300px] aspect-[4/5] flex items-end justify-center">
                 <div class="photo-brush absolute inset-x-2 top-8 bottom-0 -z-0 opacity-90"></div>
-                <div class="relative z-10 w-[92%] h-[98%] flex items-end justify-center">
+                <div class="home-photo-float relative z-10 w-[92%] h-[98%] flex items-end justify-center">
                   <img
                     id="portraitImg"
                     src="foto-ananda.png"
@@ -249,11 +530,11 @@
               <span class="w-7 h-[2px] bg-primary"></span>
               <span class="text-[11px] font-bold tracking-[0.22em] uppercase text-primary">About Me</span>
             </div>
-            <h2 class="text-2xl sm:text-4xl font-extrabold text-ink tracking-tight mb-6">
+            <h2 class="anim-item anim-d1 text-2xl sm:text-4xl font-extrabold text-ink tracking-tight mb-6">
               Tentang <span class="text-primary">Saya</span>
             </h2>
             <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
-              <div class="md:col-span-7 space-y-4">
+              <div class="anim-item anim-d2 md:col-span-7 space-y-4">
                 <p class="text-sm sm:text-[15px] text-muted leading-[1.85]">
                   Mahasiswa UIN Mataram yang berfokus di bidang <strong class="text-ink font-semibold">broadcasting</strong> dan <strong class="text-ink font-semibold">public speaking</strong>. Berpengalaman sebagai Master of Ceremony, Moderator, Penyiar, serta Dubber / Voice Over Talent untuk berbagai kebutuhan acara dan produksi audio.
                 </p>
@@ -261,16 +542,16 @@
                   Selain aktif di atas panggung dan ruang siaran, saya merupakan penyiar di <strong class="text-ink font-semibold">Radio Sinfoni FM 107.7 MHz</strong> serta bagian dari komunitas penerima beasiswa Bank Indonesia (<strong class="text-ink font-semibold">GenBI</strong>) di Mataram.
                 </p>
               </div>
-              <div class="md:col-span-5 grid grid-cols-2 gap-3">
-                <div class="p-4 rounded-xl bg-stone-50 border border-stone-100">
+              <div class="anim-item anim-d3 md:col-span-5 grid grid-cols-2 gap-3">
+                <div class="about-stat p-4 rounded-xl bg-stone-50 border border-stone-100">
                   <p class="text-[10px] font-bold uppercase tracking-wider text-muted mb-1">Peran Utama</p>
                   <p class="text-sm font-bold text-ink">MC, Moderator, Penyiar &amp; Dubber</p>
                 </div>
-                <div class="p-4 rounded-xl bg-stone-50 border border-stone-100">
+                <div class="about-stat p-4 rounded-xl bg-stone-50 border border-stone-100">
                   <p class="text-[10px] font-bold uppercase tracking-wider text-muted mb-1">Domisili</p>
                   <p class="text-sm font-bold text-primary">Mataram</p>
                 </div>
-                <div class="col-span-2 p-4 rounded-xl bg-primary-soft border border-primary/15">
+                <div class="about-stat col-span-2 p-4 rounded-xl bg-primary-soft border border-primary/15">
                   <p class="text-[10px] font-bold uppercase tracking-wider text-primary mb-1">Bidang</p>
                   <p class="text-sm font-bold text-ink">Broadcasting &amp; Public Speaking</p>
                 </div>
@@ -286,41 +567,41 @@
               <span class="w-7 h-[2px] bg-primary"></span>
               <span class="text-[11px] font-bold tracking-[0.22em] uppercase text-primary">Services &amp; Skills</span>
             </div>
-            <h2 class="text-2xl sm:text-4xl font-extrabold text-ink tracking-tight mb-6">
+            <h2 class="anim-item anim-d1 text-2xl sm:text-4xl font-extrabold text-ink tracking-tight mb-6">
               Layanan &amp; <span class="text-primary">Keahlian Utama</span>
             </h2>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-              <div class="p-5 rounded-2xl bg-stone-50 border border-stone-100 hover:border-primary/40 hover:bg-white hover:shadow-lg transition-all">
-                <span class="inline-block text-xs font-extrabold text-primary mb-2.5">01</span>
+            <div class="anim-item anim-d2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+              <div class="service-card p-5 rounded-2xl bg-stone-50 border border-stone-100 hover:border-primary/40 hover:bg-white hover:shadow-lg transition-all">
+                <span class="service-num inline-block text-xs font-extrabold text-primary mb-2.5">01</span>
                 <h3 class="text-base font-bold text-ink mb-2">MC Formal &amp; Non Formal</h3>
                 <p class="text-xs text-muted leading-relaxed">Memandu acara resmi, seremonial, kegiatan akademik, hingga acara hiburan dengan pembawaan profesional, tertata, dan interaktif.</p>
               </div>
-              <div class="p-5 rounded-2xl bg-stone-50 border border-stone-100 hover:border-primary/40 hover:bg-white hover:shadow-lg transition-all">
-                <span class="inline-block text-xs font-extrabold text-primary mb-2.5">02</span>
+              <div class="service-card p-5 rounded-2xl bg-stone-50 border border-stone-100 hover:border-primary/40 hover:bg-white hover:shadow-lg transition-all">
+                <span class="service-num inline-block text-xs font-extrabold text-primary mb-2.5">02</span>
                 <h3 class="text-base font-bold text-ink mb-2">Moderator Seminar / Talkshow</h3>
                 <p class="text-xs text-muted leading-relaxed">Mengarahkan alur diskusi secara terstruktur, menjembatani narasumber dan audiens, serta menjaga dinamika forum tetap kondusif dan hidup.</p>
               </div>
-              <div class="p-5 rounded-2xl bg-stone-50 border border-stone-100 hover:border-primary/40 hover:bg-white hover:shadow-lg transition-all">
-                <span class="inline-block text-xs font-extrabold text-primary mb-2.5">03</span>
+              <div class="service-card p-5 rounded-2xl bg-stone-50 border border-stone-100 hover:border-primary/40 hover:bg-white hover:shadow-lg transition-all">
+                <span class="service-num inline-block text-xs font-extrabold text-primary mb-2.5">03</span>
                 <h3 class="text-base font-bold text-ink mb-2">Penyiar / Announcer</h3>
                 <p class="text-xs text-muted leading-relaxed">Membawakan program siaran, podcast, dan live event dengan gaya komunikasi yang hangat, artikulatif, serta membangun kedekatan dengan pendengar.</p>
               </div>
-              <div class="p-5 rounded-2xl bg-stone-50 border border-stone-100 hover:border-primary/40 hover:bg-white hover:shadow-lg transition-all">
-                <span class="inline-block text-xs font-extrabold text-primary mb-2.5">04</span>
+              <div class="service-card p-5 rounded-2xl bg-stone-50 border border-stone-100 hover:border-primary/40 hover:bg-white hover:shadow-lg transition-all">
+                <span class="service-num inline-block text-xs font-extrabold text-primary mb-2.5">04</span>
                 <h3 class="text-base font-bold text-ink mb-2">Pengisi Suara / Dubber</h3>
                 <p class="text-xs text-muted leading-relaxed">Layanan voice over dan dubbing untuk iklan, video profil, narasi konten digital, serta kebutuhan audio branding dengan karakter suara yang sesuai.</p>
               </div>
             </div>
 
-            <p class="text-xs text-muted border-t border-stone-200 pt-4">Keahlian pendukung: <strong class="text-ink font-semibold">Video Editing</strong></p>
+            <p class="anim-item anim-d3 text-xs text-muted border-t border-stone-200 pt-4">Keahlian pendukung: <strong class="text-ink font-semibold">Video Editing</strong></p>
           </div>
         </section>
 
         <!-- ==================== SLIDE 3: EXPERIENCE & DOKUMENTASI ==================== -->
         <section class="slide-panel px-5 sm:px-10 lg:px-16 py-6 md:py-8 flex items-start">
           <div class="w-full max-w-5xl m-auto pb-6 md:pb-0">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+            <div class="anim-item anim-d1 flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
               <div>
                 <div class="flex items-center gap-3 mb-2">
                   <span class="w-7 h-[2px] bg-primary"></span>
@@ -333,15 +614,15 @@
               <p class="text-xs text-muted">Geser galeri untuk melihat dokumentasi lainnya, atau klik foto untuk memperbesar.</p>
             </div>
 
-            <div id="projectsGrid"></div>
+            <div id="projectsGrid" class="anim-item anim-d2"></div>
           </div>
         </section>
 
         <!-- ==================== SLIDE 4: CONTACT ==================== -->
         <section class="slide-panel px-5 sm:px-10 lg:px-16 py-6 md:py-8 flex items-start">
           <div class="w-full max-w-4xl m-auto pb-6 md:pb-0">
-            <div class="rounded-2xl bg-[#2A191D] text-white p-6 sm:p-12 md:p-14 text-center relative overflow-hidden">
-              <div class="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-accent/25 blur-3xl"></div>
+            <div class="anim-item anim-d1 rounded-2xl bg-[#2A191D] text-white p-6 sm:p-12 md:p-14 text-center relative overflow-hidden">
+              <div class="contact-glow absolute -top-24 -right-24 w-64 h-64 rounded-full bg-accent/25 blur-3xl pointer-events-none"></div>
               <div class="relative z-10">
                 <p class="text-[11px] font-bold tracking-[0.22em] uppercase text-accent mb-3">Contact Me</p>
                 <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
@@ -351,8 +632,8 @@
                   Terbuka untuk kolaborasi dan kebutuhan profesional di bidang Master of Ceremony, Moderator, Host Talkshow, Penyiaran, maupun Voice Over & Dubbing.
                 </p>
 
-                <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-                  <a href="https://wa.me/6287837731513?text=Halo%20Ananda%20Dwi%20Salsabila%2C%20saya%20melihat%20portofolio%20dan%20ingin%20berdiskusi%20mengenai%20kerja%20sama." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-7 py-3.5 rounded-sm bg-accent text-white text-xs font-bold tracking-[0.14em] uppercase hover:opacity-90 transition-opacity">
+                <div class="anim-item anim-d2 flex flex-col sm:flex-row items-center justify-center gap-3">
+                  <a href="https://wa.me/6287837731513?text=Halo%20Ananda%20Dwi%20Salsabila%2C%20saya%20melihat%20portofolio%20dan%20ingin%20berdiskusi%20mengenai%20kerja%20sama." target="_blank" rel="noopener noreferrer" class="contact-cta w-full sm:w-auto px-7 py-3.5 rounded-sm bg-accent text-white text-xs font-bold tracking-[0.14em] uppercase">
                     Hubungi via WhatsApp
                   </a>
                   <a href="https://instagram.com/nanddwie" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-7 py-3.5 rounded-sm border border-white/25 bg-white/10 text-white text-xs font-bold tracking-[0.14em] uppercase hover:bg-white/20 transition-colors">
@@ -429,7 +710,10 @@
 
       topNavBtns.forEach((btn, i) => btn.classList.toggle('active', i === currentSlide));
       mobNavBtns.forEach((btn, i) => btn.classList.toggle('active', i === currentSlide));
-      Array.from(slidesTrack.children).forEach((el, i) => { el.inert = i !== currentSlide; });
+      Array.from(slidesTrack.children).forEach((el, i) => {
+        el.inert = i !== currentSlide;
+        el.classList.toggle('is-active', i === currentSlide);
+      });
       if (slideCounter) {
         slideCounter.textContent = `0${currentSlide + 1} / 0${totalSlides} — ${slideLabels[currentSlide]}`;
       }
@@ -494,6 +778,22 @@
     });
 
     goToSlide(0);
+
+    // Teks peran bergantian halus di halaman Home
+    const roleEl = document.getElementById('rotatingRole');
+    const roles = ['Master of Ceremony', 'Moderator', 'Penyiar Radio', 'Voice Over Talent'];
+    let roleIdx = 0;
+    if (roleEl) {
+      setInterval(() => {
+        roleEl.classList.add('is-switching');
+        setTimeout(() => {
+          roleIdx = (roleIdx + 1) % roles.length;
+          roleEl.textContent = roles[roleIdx];
+          roleEl.classList.remove('is-switching');
+        }, 280);
+      }, 2800);
+    }
+
 
     // DATA PENGALAMAN. site/ig: kosongkan ('') jika belum ada. docs: nama file foto di folder yang sama.
     const experiences = [
