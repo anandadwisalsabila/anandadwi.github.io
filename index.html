@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-   <meta charset="UTF-8" />
+  <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ananda Dwi Salsabila — MC, Moderator, Penyiar &amp; Dubber</title>
   <meta name="description" content="Portofolio profesional Ananda Dwi Salsabila — Master of Ceremony, Moderator, Penyiar, dan Voice Over Talent." />
@@ -53,26 +53,26 @@
       body { overflow: hidden; }
     }
 
-    /* ==================== SLIDE HORIZONTAL ==================== */
-    .slides-track {
-      display: flex;
-      width: 100%;
-      height: 100%;
-      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform;
-      transform: translate3d(0, 0, 0);
-    }
-    .slide-panel {
-      flex: 0 0 100%;
-      width: 100%;
-      height: 100%;
+    /* ==================== MULTI-PAGE ROUTE VIEWPORT ==================== */
+    .route-viewport {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 0;
       overflow-y: auto;
       scrollbar-width: thin;
       scrollbar-color: #D6C7C2 transparent;
     }
+    .page-panel {
+      min-height: 100%;
+      animation: pageEnter 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes pageEnter {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
     /* ==================== HEADER DESKTOP NAV ==================== */
-    .top-nav-btn { position: relative; transition: color 0.25s ease; }
+    .top-nav-btn { position: relative; transition: color 0.25s ease; text-decoration: none; }
     .top-nav-btn::after {
       content: '';
       position: absolute;
@@ -97,11 +97,11 @@
     /* ==================== BOTTOM NAV MOBILE (CSS EKSPLISIT) ==================== */
     .mobile-bottom-nav {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 4px;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 2px;
       flex-shrink: 0;
       width: 100%;
-      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
       background: rgba(255, 255, 255, 0.96);
       border-top: 1px solid #e7e5e4;
       backdrop-filter: blur(12px);
@@ -110,9 +110,7 @@
       z-index: 30;
     }
     @media (min-width: 768px) {
-      .mobile-bottom-nav {
-        display: none !important;
-      }
+      .mobile-bottom-nav { display: none !important; }
     }
     .mob-nav-btn {
       display: flex;
@@ -125,20 +123,19 @@
       border: 0;
       background: transparent;
       color: #6E5B5F;
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 600;
       line-height: 1.2;
       white-space: nowrap;
       position: relative;
+      text-decoration: none;
       cursor: pointer;
       transition: color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
     }
-    .mob-nav-btn:active {
-      transform: scale(0.95);
-    }
+    .mob-nav-btn:active { transform: scale(0.95); }
     .mob-nav-btn svg {
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
       flex-shrink: 0;
       stroke: currentColor;
       fill: none;
@@ -158,7 +155,7 @@
       top: 0;
       left: 50%;
       transform: translateX(-50%);
-      width: 20px;
+      width: 18px;
       height: 2.5px;
       border-radius: 99px;
       background-color: #8B3A4C;
@@ -172,6 +169,7 @@
     .photo-brush {
       background: linear-gradient(135deg, #F3DDE2 0%, #F6EAE1 55%, #E7CFD5 100%);
       border-radius: 38% 62% 55% 45% / 48% 36% 64% 52%;
+      animation: brushDrift 8s ease-in-out infinite;
     }
     #portraitImg {
       -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
@@ -239,7 +237,6 @@
       gap: 6px;
       margin: 6px 0 2px;
     }
-    .video-list[hidden] { display: none; }
     .video-list a {
       display: inline-flex;
       align-items: center;
@@ -254,6 +251,7 @@
       font-weight: 700;
       line-height: 1.2;
       white-space: nowrap;
+      text-decoration: none;
       transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
     }
     .video-list a:hover {
@@ -290,7 +288,7 @@
       display: none;
     }
     .carousel .shot.ready { display: block; }
-    .carousel .shot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 65%; }
+    .carousel .shot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
     .carousel .arrow {
       position: absolute;
       top: 50%;
@@ -375,16 +373,18 @@
       border-radius: 99px;
       background: linear-gradient(180deg, #E3B598 0%, #8B3A4C 100%);
       opacity: 0.9;
+      transform-origin: center;
+      animation: wavePulse 1.6s ease-in-out infinite;
     }
     .vo-visual .wave span:nth-child(1) { height: 14px; }
-    .vo-visual .wave span:nth-child(2) { height: 28px; }
-    .vo-visual .wave span:nth-child(3) { height: 42px; }
-    .vo-visual .wave span:nth-child(4) { height: 22px; }
-    .vo-visual .wave span:nth-child(5) { height: 36px; }
-    .vo-visual .wave span:nth-child(6) { height: 44px; }
-    .vo-visual .wave span:nth-child(7) { height: 26px; }
-    .vo-visual .wave span:nth-child(8) { height: 18px; }
-    .vo-visual .wave span:nth-child(9) { height: 32px; }
+    .vo-visual .wave span:nth-child(2) { height: 28px; animation-delay: 0.15s; }
+    .vo-visual .wave span:nth-child(3) { height: 42px; animation-delay: 0.3s; }
+    .vo-visual .wave span:nth-child(4) { height: 22px; animation-delay: 0.45s; }
+    .vo-visual .wave span:nth-child(5) { height: 36px; animation-delay: 0.2s; }
+    .vo-visual .wave span:nth-child(6) { height: 44px; animation-delay: 0.35s; }
+    .vo-visual .wave span:nth-child(7) { height: 26px; animation-delay: 0.5s; }
+    .vo-visual .wave span:nth-child(8) { height: 18px; animation-delay: 0.25s; }
+    .vo-visual .wave span:nth-child(9) { height: 32px; animation-delay: 0.4s; }
     .vo-visual .vo-tag {
       font-size: 10px;
       font-weight: 700;
@@ -431,23 +431,7 @@
       100% { transform: translateX(260%) skewX(-20deg); }
     }
 
-    .slide-panel .anim-item {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .slide-panel.is-active .anim-item {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    .slide-panel.is-active .anim-d1 { transition-delay: 0.06s; }
-    .slide-panel.is-active .anim-d2 { transition-delay: 0.14s; }
-    .slide-panel.is-active .anim-d3 { transition-delay: 0.22s; }
-    .slide-panel.is-active .anim-d4 { transition-delay: 0.30s; }
-
     .home-photo-float { animation: floatSoft 5.5s ease-in-out infinite; }
-    .photo-brush { animation: brushDrift 8s ease-in-out infinite; }
-
     .btn-shimmer { position: relative; overflow: hidden; }
     .btn-shimmer::after {
       content: '';
@@ -491,23 +475,6 @@
     #rotatingRole { transition: opacity 0.28s ease, transform 0.28s ease; display: inline-block; }
     #rotatingRole.is-switching { opacity: 0; transform: translateY(-4px); }
 
-    .vo-visual .wave span { transform-origin: center; animation: wavePulse 1.6s ease-in-out infinite; }
-    .vo-visual .wave span:nth-child(2) { animation-delay: 0.15s; }
-    .vo-visual .wave span:nth-child(3) { animation-delay: 0.3s; }
-    .vo-visual .wave span:nth-child(4) { animation-delay: 0.45s; }
-    .vo-visual .wave span:nth-child(5) { animation-delay: 0.2s; }
-    .vo-visual .wave span:nth-child(6) { animation-delay: 0.35s; }
-    .vo-visual .wave span:nth-child(7) { animation-delay: 0.5s; }
-    .vo-visual .wave span:nth-child(8) { animation-delay: 0.25s; }
-    .vo-visual .wave span:nth-child(9) { animation-delay: 0.4s; }
-
-    .accent-line {
-      transform-origin: left center;
-      transform: scaleX(0);
-      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;
-    }
-    .slide-panel.is-active .accent-line { transform: scaleX(1); }
-
     .about-stat {
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
     }
@@ -520,15 +487,8 @@
     .service-card {
       position: relative;
       overflow: hidden;
-      opacity: 0;
-      transform: translateY(20px) scale(0.97);
-      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease, background-color 0.28s ease;
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease, background-color 0.28s ease;
     }
-    .slide-panel.is-active .service-card { opacity: 1; transform: translateY(0) scale(1); }
-    .slide-panel.is-active .service-card:nth-child(1) { transition-delay: 0.12s; }
-    .slide-panel.is-active .service-card:nth-child(2) { transition-delay: 0.20s; }
-    .slide-panel.is-active .service-card:nth-child(3) { transition-delay: 0.28s; }
-    .slide-panel.is-active .service-card:nth-child(4) { transition-delay: 0.36s; }
     .service-card::after {
       content: '';
       position: absolute;
@@ -539,9 +499,10 @@
       transform-origin: left center;
       transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .service-card:hover { transform: translateY(-5px) !important; }
+    .service-card:hover { transform: translateY(-5px); }
     .service-card:hover::after { transform: scaleX(1); }
     .service-card:hover .service-num { transform: scale(1.12); color: #C48A69; }
+
     /* ==================== PROJECTS GRID (TINGGI SEJAJAR & SEIMBANG) ==================== */
     #projectsGrid {
       display: flex;
@@ -554,19 +515,10 @@
       width: 100%;
       display: flex;
       flex-direction: column;
-      opacity: 0;
-      transform: translateY(22px) scale(0.97);
-      transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
     }
-    .slide-panel.is-active #projectsGrid .exp-card { opacity: 1; transform: translateY(0) scale(1); }
-    .slide-panel.is-active #projectsGrid .exp-card:nth-child(1) { transition-delay: 0.10s; }
-    .slide-panel.is-active #projectsGrid .exp-card:nth-child(2) { transition-delay: 0.18s; }
-    .slide-panel.is-active #projectsGrid .exp-card:nth-child(3) { transition-delay: 0.26s; }
-    .slide-panel.is-active #projectsGrid .exp-card:nth-child(4) { transition-delay: 0.34s; }
-    .slide-panel.is-active #projectsGrid .exp-card:nth-child(5) { transition-delay: 0.42s; }
     .exp-card:hover {
-      transform: translateY(-6px) !important;
-      transition-delay: 0s !important;
+      transform: translateY(-6px);
       box-shadow: 0 14px 30px -12px rgba(42, 25, 29, 0.16);
       border-color: rgba(139, 58, 76, 0.32);
     }
@@ -574,10 +526,7 @@
     .exp-card:hover .carousel .shot img { transform: scale(1.045); }
 
     @media (max-width: 767px) {
-      #projectsGrid {
-        padding-left: 0.125rem;
-        padding-right: 0.125rem;
-      }
+      #projectsGrid { padding-left: 0.125rem; padding-right: 0.125rem; }
       #projectsGrid .exp-card {
         width: min(98%, 400px) !important;
         margin-left: auto;
@@ -612,15 +561,45 @@
     }
     .contact-cta:hover::after { animation: shimmerSweepSlow 0.8s ease forwards; }
 
+    /* ==================== NATIVE FILE INPUT (MOBILE & CHROMEBOOK) ==================== */
+    input[type="file"].cms-file-input {
+      width: 100%;
+      min-height: 52px;
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid #e7e5e4;
+      background: #FFFFFF;
+      color: #2A191D;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    input[type="file"].cms-file-input::file-selector-button {
+      min-height: 44px;
+      padding: 9px 16px;
+      margin-right: 12px;
+      border: 0;
+      border-radius: 8px;
+      background-color: #8B3A4C;
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    input[type="file"].cms-file-input::file-selector-button:hover {
+      background-color: #712D3C;
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      .slide-panel .anim-item,
       .home-photo-float,
       .photo-brush,
       .mini-wave span,
       .vo-visual .wave span,
       .btn-shimmer::after,
       .contact-glow,
-      .contact-cta::after {
+      .contact-cta::after,
+      .page-panel {
         animation: none !important;
         transition: none !important;
         opacity: 1 !important;
@@ -636,21 +615,22 @@
 
     <!-- ==================== HEADER / NAVIGASI ATAS ==================== -->
     <header class="shrink-0 h-14 sm:h-16 md:h-[76px] px-4 sm:px-8 lg:px-14 flex items-center justify-between gap-2 border-b border-stone-100 bg-card/95 backdrop-blur-sm z-20">
-      <button type="button" data-go-slide="0" class="flex items-center gap-2 sm:gap-2.5 group focus:outline-none min-w-0">
+      <a href="#/" class="flex items-center gap-2 sm:gap-2.5 group focus:outline-none min-w-0">
         <span class="shrink-0 px-2 sm:px-2.5 py-1 rounded bg-primary text-white text-[10px] sm:text-xs font-extrabold tracking-widest group-hover:bg-accent transition-colors">
           ADS
         </span>
         <span class="inline text-[11px] sm:text-xs font-bold tracking-[0.06em] sm:tracking-[0.16em] uppercase text-ink whitespace-nowrap truncate">
           Ananda Dwi Salsabila
         </span>
-      </button>
+      </a>
 
-      <nav aria-label="Menu utama" class="hidden md:flex items-center gap-7 lg:gap-9 text-[11px] font-semibold tracking-[0.14em] uppercase text-muted">
-        <button type="button" data-go-slide="0" class="top-nav-btn active">Home</button>
-        <button type="button" data-go-slide="1" class="top-nav-btn hover:text-ink">About</button>
-        <button type="button" data-go-slide="2" class="top-nav-btn hover:text-ink">Service</button>
-        <button type="button" data-go-slide="3" class="top-nav-btn hover:text-ink">Experience</button>
-        <button type="button" data-go-slide="4" class="top-nav-btn hover:text-ink">Contact</button>
+      <nav aria-label="Menu utama" class="hidden md:flex items-center gap-6 lg:gap-8 text-[11px] font-semibold tracking-[0.14em] uppercase text-muted">
+        <a href="#/" data-nav="/" class="top-nav-btn active">Home</a>
+        <a href="#/about" data-nav="/about" class="top-nav-btn hover:text-ink">About</a>
+        <a href="#/service" data-nav="/service" class="top-nav-btn hover:text-ink">Service</a>
+        <a href="#/experience" data-nav="/experience" class="top-nav-btn hover:text-ink">Experience</a>
+        <a href="#/contact" data-nav="/contact" class="top-nav-btn hover:text-ink">Contact</a>
+        <a id="topLoginLink" href="#/login" data-nav="/login" class="top-nav-btn hover:text-ink">Login</a>
       </nav>
 
       <div class="shrink-0 flex items-center gap-2">
@@ -669,37 +649,381 @@
       </div>
     </header>
 
-    <!-- ==================== VIEWPORT SLIDE HORIZONTAL ==================== -->
-    <main class="relative flex-1 overflow-hidden">
-      <div id="slidesTrack" class="slides-track">
+    <!-- ==================== VIEWPORT MULTI-PAGE ==================== -->
+    <main id="app" class="route-viewport px-5 sm:px-10 lg:px-16 py-6 md:py-8"></main>
 
-        <!-- ==================== SLIDE 0: HOME ==================== -->
-        <section class="slide-panel px-5 sm:px-10 lg:px-16 py-6 md:py-8 flex items-start">
-          <div class="w-full max-w-5xl m-auto grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 items-center pb-6 md:pb-0">
+    <!-- ==================== FOOTER KONTROL HALAMAN (DESKTOP) ==================== -->
+    <footer class="hidden md:flex shrink-0 h-12 px-8 lg:px-14 border-t border-stone-100 items-center justify-between text-[11px] font-semibold text-muted bg-card">
+      <span id="routeCounter">01 / 05 — HOME</span>
+      <div class="flex items-center gap-2">
+        <button type="button" id="prevPageBtn" class="px-3 py-1 rounded border border-stone-200 hover:border-primary hover:text-primary transition-colors">&larr; Prev</button>
+        <button type="button" id="nextPageBtn" class="px-3 py-1 rounded border border-stone-200 hover:border-primary hover:text-primary transition-colors">Next &rarr;</button>
+      </div>
+    </footer>
+
+    <!-- ==================== BOTTOM NAV (KHUSUS HP) ==================== -->
+    <nav aria-label="Navigasi seluler" class="mobile-bottom-nav">
+      <a href="#/" data-nav="/" class="mob-nav-btn active">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 10.5L12 3l9 7.5"></path>
+          <path d="M5 9.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+        </svg>
+        <span>Home</span>
+      </a>
+      <a href="#/about" data-nav="/about" class="mob-nav-btn">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="8" r="4"></circle>
+          <path d="M4 20c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"></path>
+        </svg>
+        <span>About</span>
+      </a>
+      <a href="#/service" data-nav="/service" class="mob-nav-btn">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+          <line x1="12" y1="19" x2="12" y2="22"></line>
+        </svg>
+        <span>Service</span>
+      </a>
+      <a href="#/experience" data-nav="/experience" class="mob-nav-btn">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+          <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
+        </svg>
+        <span>Work</span>
+      </a>
+      <a href="#/contact" data-nav="/contact" class="mob-nav-btn">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+        </svg>
+        <span>Contact</span>
+      </a>
+      <a id="mobLoginLink" href="#/login" data-nav="/login" class="mob-nav-btn">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        <span>Login</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <!-- ==================== ZOOM FOTO ==================== -->
+  <dialog id="lightbox" aria-label="Foto dokumentasi">
+    <button type="button" id="lbClose" aria-label="Tutup">&times;</button>
+    <figure class="protect"><img id="lbImg" alt=""></figure>
+    <div class="lb-bar">
+      <button type="button" id="lbPrev" aria-label="Foto sebelumnya">&larr;</button>
+      <span id="lbCaption"></span>
+      <button type="button" id="lbNext" aria-label="Foto berikutnya">&rarr;</button>
+    </div>
+  </dialog>
+
+  <!-- ==================== MODAL KONFIRMASI HAPUS ==================== -->
+  <div id="deleteModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div class="w-full max-w-sm rounded-2xl bg-card border border-stone-200 p-6 shadow-2xl">
+      <h3 class="text-base font-extrabold text-ink mb-2">Hapus Dokumentasi?</h3>
+      <p id="deleteModalDesc" class="text-xs text-muted leading-relaxed mb-5">Item ini akan dihapus dari daftar dokumentasi.</p>
+      <div class="flex items-center justify-end gap-2">
+        <button id="deleteCancelBtn" type="button" class="px-4 py-2 rounded-sm border border-stone-200 text-[11px] font-bold uppercase tracking-wider text-ink hover:border-primary">Batal</button>
+        <button id="deleteConfirmBtn" type="button" class="px-4 py-2 rounded-sm bg-primary text-white text-[11px] font-bold uppercase tracking-wider hover:bg-primary-hover">Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST ==================== -->
+  <div id="toast" class="fixed bottom-20 md:bottom-6 right-5 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-xl bg-ink text-white text-xs font-semibold shadow-xl">
+    <span class="w-2 h-2 rounded-full bg-accent"></span>
+    <span id="toastText">Tersimpan</span>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const CMS_PASSWORD = 'Ananda2024';
+      const PAGE_ORDER = ['/', '/about', '/service', '/experience', '/contact'];
+      const PAGE_LABELS = {
+        '/': 'HOME',
+        '/about': 'ABOUT',
+        '/service': 'SERVICE',
+        '/experience': 'EXPERIENCE',
+        '/contact': 'CONTACT',
+        '/login': 'LOGIN',
+        '/admin': 'ADMIN',
+        '/404': '404'
+      };
+      const FORMATS = ['jpg', 'jpeg', 'png', 'JPG'];
+
+      function getTodayIso() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function formatDateId(iso) {
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+        const parts = String(iso || '').split('-').map(Number);
+        if (parts.length !== 3 || !parts[0]) return iso || '';
+        return `${parts[2]} ${months[(parts[1] || 1) - 1] || parts[1]} ${parts[0]}`;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // Pure in-memory Map state (no localStorage / sessionStorage)
+      const state = {
+        isAuthenticated: false,
+        editingId: null,
+        pendingDeleteId: null,
+        selectedAlign: 'text-left',
+        roleTimerId: null,
+        experiencesMap: new Map([
+          [
+            'sinfoni',
+            {
+              id: 'sinfoni',
+              categoryLabel: 'Penyiaran',
+              title: 'Radio Sinfoni FM 107.7 MHz',
+              site: 'https://sinfoni.uinmataram.ac.id',
+              ig: 'https://www.instagram.com/voice.ofcampus',
+              desc: 'Membawakan program siaran radio dengan gaya komunikasi yang hangat, informatif, dan terstruktur.',
+              updatedAt: '2026-12-28',
+              sortOrder: 5,
+              align: 'text-left',
+              docs: [
+                { src: 'sinfoni-1.jpg', caption: 'On-air di studio' },
+                { src: 'sinfoni-2.jpg', caption: 'Persiapan siaran' },
+                { src: 'sinfoni-3.jpg', caption: 'Bersama tim' }
+              ],
+              videos: []
+            }
+          ],
+          [
+            'genbi',
+            {
+              id: 'genbi',
+              categoryLabel: 'Komunitas Beasiswa BI',
+              title: 'GenBI (Generasi Baru Indonesia)',
+              site: '',
+              ig: 'https://www.instagram.com/genbi.ntb',
+              desc: 'Berpartisipasi aktif dalam program edukasi, pengabdian masyarakat, dan pengembangan kepemimpinan bersama komunitas GenBI di Mataram.',
+              updatedAt: '2026-12-20',
+              sortOrder: 4,
+              align: 'text-left',
+              docs: [
+                { src: 'genbi-1.jpg', caption: 'Kegiatan GenBI' },
+                { src: 'genbi-2.jpg', caption: 'Pengabdian masyarakat' },
+                { src: 'genbi-3.jpg', caption: 'Bersama anggota' }
+              ],
+              videos: []
+            }
+          ],
+          [
+            'mc',
+            {
+              id: 'mc',
+              categoryLabel: 'MC',
+              title: 'Master of Ceremony',
+              site: '',
+              ig: '',
+              desc: 'Mengelola ritme dan susunan acara secara tepat sekaligus menjaga interaksi yang hangat bersama audiens.',
+              updatedAt: '2026-12-15',
+              sortOrder: 3,
+              align: 'text-left',
+              docs: [
+                { src: 'mc-1.jpg', caption: 'Memandu acara' },
+                { src: 'mc-2.jpg', caption: 'Di atas panggung' },
+                { src: 'mc-3.jpg', caption: 'Bersama penyelenggara' }
+              ],
+              videos: []
+            }
+          ],
+          [
+            'moderator',
+            {
+              id: 'moderator',
+              categoryLabel: 'Moderator',
+              title: 'Moderator Seminar & Talkshow',
+              site: '',
+              ig: '',
+              desc: 'Mengarahkan jalannya diskusi antara narasumber dan audiens agar tetap fokus, interaktif, dan tepat waktu. Mampu menjaga alur forum tetap hangat, terstruktur, dan hidup sehingga pesan utama tersampaikan secara efektif.',
+              updatedAt: '2026-12-10',
+              sortOrder: 2,
+              align: 'text-left',
+              docs: [
+                { src: 'moderator-1.jpg', caption: 'Memoderatori seminar' },
+                { src: 'moderator-2.jpg', caption: 'Sesi tanya jawab' },
+                { src: 'moderator-3.jpg', caption: 'Bersama narasumber' }
+              ],
+              videos: []
+            }
+          ],
+          [
+            'vo',
+            {
+              id: 'vo',
+              categoryLabel: 'Dubber & VO',
+              title: 'Dubber & Voice Over Talent',
+              site: '',
+              ig: '',
+              visual: 'vo',
+              desc: 'Menghasilkan rekaman suara dengan intonasi, tempo, dan artikulasi yang presisi sesuai kebutuhan serta karakter pesan.',
+              updatedAt: '2026-12-01',
+              sortOrder: 1,
+              align: 'text-left',
+              docs: [],
+              videos: [
+                { title: 'Dubbing 1', url: 'https://youtu.be/8TFkYFDmiNE' },
+                { title: 'Dubbing 2', url: 'https://youtu.be/HrFasb_K2IM' },
+                { title: 'IG Reel', url: 'https://www.instagram.com/share/GFhf_fuYt' }
+              ]
+            }
+          ]
+        ])
+      };
+
+      let sortSeq = 100;
+
+      function getSortedExperiences() {
+        return Array.from(state.experiencesMap.values()).sort((a, b) => {
+          const orderDiff = (b.sortOrder || 0) - (a.sortOrder || 0);
+          if (orderDiff !== 0) return orderDiff;
+          return String(b.updatedAt || '').localeCompare(String(a.updatedAt || ''));
+        });
+      }
+
+      let toastTimer = null;
+      function showToast(message) {
+        const toast = document.getElementById('toast');
+        const label = document.getElementById('toastText');
+        if (!toast || !label) return;
+        label.textContent = message;
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 2600);
+      }
+
+      const extLink = (url, label, cls) =>
+        url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="${cls}">${label}</a>` : '';
+
+      // Lightbox Zoom Foto (original behavior preserved)
+      const lightbox = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lbImg');
+      let lbPhotos = [];
+      let lbIndex = 0;
+
+      function showPhoto(i) {
+        if (!lbPhotos.length) return;
+        lbIndex = (i + lbPhotos.length) % lbPhotos.length;
+        lbImg.src = lbPhotos[lbIndex].src;
+        lbImg.alt = lbPhotos[lbIndex].alt;
+        document.getElementById('lbCaption').textContent = lbPhotos[lbIndex].alt;
+      }
+
+      function openPhoto(track, img) {
+        lbPhotos = [...track.querySelectorAll('.shot.ready img')];
+        showPhoto(Math.max(0, lbPhotos.indexOf(img)));
+        lightbox.showModal();
+      }
+
+      function makeCarousel(item) {
+        const box = document.createElement('div');
+        box.className = 'carousel';
+        box.innerHTML = `<div class="track" tabindex="0" aria-label="Foto ${escapeHtml(item.title)}"></div>
+          <button type="button" class="arrow prev" aria-label="Foto sebelumnya">&#8249;</button>
+          <button type="button" class="arrow next" aria-label="Foto berikutnya">&#8250;</button>
+          <span class="count"></span><p class="empty">Foto segera hadir</p>`;
+        const track = box.querySelector('.track');
+        const [prev, next] = box.querySelectorAll('.arrow');
+
+        function update() {
+          const shots = [...track.querySelectorAll('.shot.ready')];
+          const i = Math.max(0, Math.min(shots.length - 1, Math.round(track.scrollLeft / (track.clientWidth || 1))));
+          box.classList.toggle('has-photo', shots.length > 0);
+          box.classList.toggle('many', shots.length > 1);
+          box.querySelector('.count').textContent = `${i + 1} / ${shots.length}`;
+          prev.disabled = i <= 0;
+          next.disabled = i >= shots.length - 1;
+        }
+
+        (item.docs || []).forEach((d) => {
+          const shot = document.createElement('button');
+          shot.type = 'button';
+          shot.className = 'shot protect';
+          shot.setAttribute('aria-label', 'Perbesar foto: ' + d.caption);
+          const img = new Image();
+          img.alt = d.caption;
+          img.decoding = 'async';
+          let f = 0;
+          img.onload = () => { shot.classList.add('ready'); update(); };
+          img.onerror = () => {
+            if (img.src.startsWith('data:')) { shot.remove(); update(); return; }
+            f += 1;
+            if (f < FORMATS.length) img.src = d.src.replace(/\.[^.]+$/, '.' + FORMATS[f]);
+            else { shot.remove(); update(); }
+          };
+          img.src = d.src;
+          shot.appendChild(img);
+          shot.addEventListener('click', () => openPhoto(track, img));
+          track.appendChild(shot);
+        });
+
+        const move = (step) => track.scrollBy({ left: step * track.clientWidth, behavior: 'smooth' });
+        prev.addEventListener('click', () => move(-1));
+        next.addEventListener('click', () => move(1));
+        track.addEventListener('scroll', update, { passive: true });
+        ['touchstart', 'touchend'].forEach((t) => box.addEventListener(t, (e) => e.stopPropagation(), { passive: true }));
+        track.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+            e.preventDefault(); e.stopPropagation();
+            move(e.key === 'ArrowRight' ? 1 : -1);
+          }
+        });
+        update();
+        return box;
+      }
+
+      function renderHomePage() {
+        return `
+          <div class="page-panel max-w-5xl mx-auto min-h-full grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 items-center pb-6 md:pb-0">
             <div class="md:col-span-6 lg:col-span-7 order-2 md:order-1 text-center md:text-left">
-              <div class="anim-item anim-d1 flex justify-center md:justify-start">
+              <div class="flex justify-center md:justify-start">
                 <span class="role-badge">
                   <span class="mini-wave" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
                   <span id="rotatingRole">Master of Ceremony</span>
                 </span>
               </div>
-              <h1 class="anim-item anim-d2 text-3xl sm:text-5xl lg:text-[3.2rem] font-extrabold tracking-tight text-ink leading-[1.12] mb-4 md:mb-5">
+              <h1 class="text-3xl sm:text-5xl lg:text-[3.2rem] font-extrabold tracking-tight text-ink leading-[1.12] mb-4 md:mb-5">
                 I’m <span class="text-primary">Ananda Dwi</span> Salsabila
               </h1>
-              <p class="anim-item anim-d3 text-[13px] sm:text-[15px] text-muted leading-[1.8] max-w-lg mx-auto md:mx-0 mb-6 md:mb-8">
+              <p class="text-[13px] sm:text-[15px] text-muted leading-[1.8] max-w-lg mx-auto md:mx-0 mb-6 md:mb-8">
                 Master of Ceremony, Moderator, Penyiar, dan Voice Over Talent. Menghadirkan pembawaan acara yang terstruktur, komunikatif, serta penyampaian pesan yang jelas dan berkesan.
               </p>
-              <div class="anim-item anim-d4 flex flex-wrap items-center justify-center md:justify-start gap-2.5 sm:gap-3">
-                <button type="button" data-go-slide="3" class="btn-shimmer px-6 sm:px-7 py-3 sm:py-3.5 rounded-sm bg-primary text-white text-[11px] font-bold tracking-[0.16em] uppercase hover:bg-primary-hover shadow-[0_10px_24px_-6px_rgba(139,58,76,0.4)] active:scale-[0.98] transition-all">
+              <div class="flex flex-wrap items-center justify-center md:justify-start gap-2.5 sm:gap-3">
+                <a href="#/experience" class="btn-shimmer inline-flex items-center px-6 sm:px-7 py-3 sm:py-3.5 rounded-sm bg-primary text-white text-[11px] font-bold tracking-[0.16em] uppercase hover:bg-primary-hover shadow-[0_10px_24px_-6px_rgba(139,58,76,0.4)] active:scale-[0.98] transition-all no-underline">
                   Lihat Pengalaman
-                </button>
-                <button type="button" data-go-slide="4" class="px-5 sm:px-6 py-3 sm:py-3.5 rounded-sm border border-stone-200 text-ink text-[11px] font-bold tracking-[0.16em] uppercase hover:border-primary hover:text-primary active:scale-[0.98] transition-all">
+                </a>
+                <a href="#/contact" class="inline-flex items-center px-5 sm:px-6 py-3 sm:py-3.5 rounded-sm border border-stone-200 text-ink text-[11px] font-bold tracking-[0.16em] uppercase hover:border-primary hover:text-primary active:scale-[0.98] transition-all no-underline">
                   Hubungi Saya
-                </button>
+                </a>
               </div>
             </div>
 
-            <div class="anim-item anim-d2 md:col-span-6 lg:col-span-5 order-1 md:order-2 flex flex-col items-center md:items-end relative">
+            <div class="md:col-span-6 lg:col-span-5 order-1 md:order-2 flex flex-col items-center md:items-end relative">
               <div class="relative w-[250px] sm:w-[320px] lg:w-[390px] aspect-[4/5] flex items-end justify-center">
                 <div class="photo-brush absolute inset-x-2 top-8 bottom-0 -z-0 opacity-90"></div>
                 <div class="home-photo-float relative z-10 w-[92%] h-[98%] flex items-end justify-center">
@@ -719,20 +1043,21 @@
               </div>
             </div>
           </div>
-        </section>
+        `;
+      }
 
-        <!-- ==================== SLIDE 1: ABOUT ==================== -->
-        <section class="slide-panel px-5 sm:px-10 lg:px-16 py-6 md:py-8 flex items-start">
-          <div class="w-full max-w-5xl m-auto pb-6 md:pb-0">
+      function renderAboutPage() {
+        return `
+          <div class="page-panel max-w-5xl mx-auto pb-6 md:pb-0">
             <div class="flex items-center gap-3 mb-2 md:mb-3">
-              <span class="accent-line w-7 h-[2px] bg-primary"></span>
+              <span class="w-7 h-[2px] bg-primary"></span>
               <span class="text-[11px] font-bold tracking-[0.22em] uppercase text-primary">About Me</span>
             </div>
-            <h2 class="anim-item anim-d1 text-2xl sm:text-4xl font-extrabold text-ink tracking-tight mb-6">
+            <h1 class="text-2xl sm:text-4xl font-extrabold text-ink tracking-tight mb-6">
               Tentang <span class="text-primary">Saya</span>
-            </h2>
+            </h1>
             <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
-              <div class="anim-item anim-d2 md:col-span-7 space-y-4">
+              <div class="md:col-span-7 space-y-4">
                 <p class="text-sm sm:text-[15px] text-muted leading-[1.85]">
                   Mahasiswa UIN Mataram yang berfokus di bidang <strong class="text-ink font-semibold">broadcasting</strong> dan <strong class="text-ink font-semibold">public speaking</strong>. Berpengalaman sebagai Master of Ceremony, Moderator, Penyiar, serta Dubber / Voice Over Talent untuk berbagai kebutuhan acara dan produksi audio.
                 </p>
@@ -740,7 +1065,7 @@
                   Selain aktif di atas panggung dan ruang siaran, saya merupakan penyiar di <strong class="text-ink font-semibold">Radio Sinfoni FM 107.7 MHz</strong> serta bagian dari komunitas penerima beasiswa Bank Indonesia (<strong class="text-ink font-semibold">GenBI</strong>) di Mataram.
                 </p>
               </div>
-              <div class="anim-item anim-d3 md:col-span-5 grid grid-cols-2 gap-3">
+              <div class="md:col-span-5 grid grid-cols-2 gap-3">
                 <div class="about-stat p-4 rounded-xl bg-stone-50 border border-stone-100">
                   <p class="text-[10px] font-bold uppercase tracking-wider text-muted mb-1">Peran Utama</p>
                   <p class="text-sm font-bold text-ink">MC, Moderator, Penyiar &amp; Dubber</p>
@@ -756,85 +1081,131 @@
               </div>
             </div>
           </div>
-        </section>
+        `;
+      }
 
-        <!-- ==================== SLIDE 2: SERVICE ==================== -->
-        <section class="slide-panel px-5 sm:px-10 lg:px-16 py-6 md:py-8 flex items-start">
-          <div class="w-full max-w-5xl m-auto pb-6 md:pb-0">
+      function renderServicePage() {
+        return `
+          <div class="page-panel max-w-5xl mx-auto pb-6 md:pb-0">
             <div class="flex items-center gap-3 mb-2 md:mb-3">
-              <span class="accent-line w-7 h-[2px] bg-primary"></span>
+              <span class="w-7 h-[2px] bg-primary"></span>
               <span class="text-[11px] font-bold tracking-[0.22em] uppercase text-primary">Services &amp; Skills</span>
             </div>
-            <h2 class="anim-item anim-d1 text-2xl sm:text-4xl font-extrabold text-ink tracking-tight mb-6">
+            <h1 class="text-2xl sm:text-4xl font-extrabold text-ink tracking-tight mb-6">
               Layanan &amp; <span class="text-primary">Keahlian Utama</span>
-            </h2>
+            </h1>
 
-            <div class="anim-item anim-d2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-              <div class="service-card p-5 rounded-2xl bg-stone-50 border border-stone-100 hover:border-primary/40 hover:bg-white hover:shadow-lg transition-all">
-                <span class="service-num inline-block text-xs font-extrabold text-primary mb-2.5">01</span>
-                <h3 class="text-base font-bold text-ink mb-2">MC Formal &amp; Non Formal</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+              <div class="service-card p-5 rounded-2xl bg-stone-50 border border-stone-100 hover:border-primary/40 hover:bg-white hover:shadow-lg">
+                <span class="service-num inline-block text-xs font-extrabold text-primary mb-2.5 transition-transform">01</span>
+                <h2 class="text-base font-bold text-ink mb-2">MC Formal &amp; Non Formal</h2>
                 <p class="text-xs text-muted leading-relaxed">Memandu acara resmi, seremonial, kegiatan akademik, hingga acara hiburan dengan pembawaan profesional, tertata, dan interaktif.</p>
               </div>
-              <div class="service-card p-5 rounded-2xl bg-stone-50 border border-stone-100 hover:border-primary/40 hover:bg-white hover:shadow-lg transition-all">
-                <span class="service-num inline-block text-xs font-extrabold text-primary mb-2.5">02</span>
-                <h3 class="text-base font-bold text-ink mb-2">Moderator Seminar / Talkshow</h3>
+              <div class="service-card p-5 rounded-2xl bg-stone-50 border border-stone-100 hover:border-primary/40 hover:bg-white hover:shadow-lg">
+                <span class="service-num inline-block text-xs font-extrabold text-primary mb-2.5 transition-transform">02</span>
+                <h2 class="text-base font-bold text-ink mb-2">Moderator Seminar / Talkshow</h2>
                 <p class="text-xs text-muted leading-relaxed">Mengarahkan alur diskusi secara terstruktur, menjembatani narasumber dan audiens, serta menjaga dinamika forum tetap kondusif dan hidup.</p>
               </div>
-              <div class="service-card p-5 rounded-2xl bg-stone-50 border border-stone-100 hover:border-primary/40 hover:bg-white hover:shadow-lg transition-all">
-                <span class="service-num inline-block text-xs font-extrabold text-primary mb-2.5">03</span>
-                <h3 class="text-base font-bold text-ink mb-2">Penyiar / Announcer</h3>
+              <div class="service-card p-5 rounded-2xl bg-stone-50 border border-stone-100 hover:border-primary/40 hover:bg-white hover:shadow-lg">
+                <span class="service-num inline-block text-xs font-extrabold text-primary mb-2.5 transition-transform">03</span>
+                <h2 class="text-base font-bold text-ink mb-2">Penyiar / Announcer</h2>
                 <p class="text-xs text-muted leading-relaxed">Membawakan program siaran, podcast, dan live event dengan gaya komunikasi yang hangat, artikulatif, serta membangun kedekatan dengan pendengar.</p>
               </div>
-              <div class="service-card p-5 rounded-2xl bg-stone-50 border border-stone-100 hover:border-primary/40 hover:bg-white hover:shadow-lg transition-all">
-                <span class="service-num inline-block text-xs font-extrabold text-primary mb-2.5">04</span>
-                <h3 class="text-base font-bold text-ink mb-2">Pengisi Suara / Dubber</h3>
+              <div class="service-card p-5 rounded-2xl bg-stone-50 border border-stone-100 hover:border-primary/40 hover:bg-white hover:shadow-lg">
+                <span class="service-num inline-block text-xs font-extrabold text-primary mb-2.5 transition-transform">04</span>
+                <h2 class="text-base font-bold text-ink mb-2">Pengisi Suara / Dubber</h2>
                 <p class="text-xs text-muted leading-relaxed">Layanan voice over dan dubbing untuk iklan, video profil, narasi konten digital, serta kebutuhan audio branding dengan karakter suara yang sesuai.</p>
               </div>
             </div>
 
-            <p class="anim-item anim-d3 text-xs text-muted border-t border-stone-200 pt-4">Keahlian pendukung: <strong class="text-ink font-semibold">Video Editing</strong></p>
+            <p class="text-xs text-muted border-t border-stone-200 pt-4">Keahlian pendukung: <strong class="text-ink font-semibold">Video Editing</strong></p>
           </div>
-        </section>
+        `;
+      }
 
-        <!-- ==================== SLIDE 3: EXPERIENCE & DOKUMENTASI ==================== -->
-        <section class="slide-panel px-5 sm:px-10 lg:px-16 py-6 md:py-8 flex items-start">
-          <div class="w-full max-w-5xl m-auto pb-6 md:pb-0">
-            <div class="anim-item anim-d1 flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+      function renderExperiencePage(container) {
+        container.innerHTML = `
+          <div class="page-panel max-w-5xl mx-auto pb-6 md:pb-0">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
               <div>
                 <div class="flex items-center gap-3 mb-2">
-                  <span class="accent-line w-7 h-[2px] bg-primary"></span>
+                  <span class="w-7 h-[2px] bg-primary"></span>
                   <span class="text-[11px] font-bold tracking-[0.22em] uppercase text-primary">Experience &amp; Gallery</span>
                 </div>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">
+                <h1 class="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">
                   Pengalaman &amp; <span class="text-primary">Dokumentasi</span>
-                </h2>
+                </h1>
               </div>
               <p class="text-xs text-muted">Geser galeri untuk melihat dokumentasi lainnya, atau klik foto untuk memperbesar.</p>
             </div>
-
-            <div id="projectsGrid" class="anim-item anim-d2"></div>
+            <div id="projectsGrid"></div>
           </div>
-        </section>
+        `;
 
-        <!-- ==================== SLIDE 4: CONTACT ==================== -->
-        <section class="slide-panel px-5 sm:px-10 lg:px-16 py-6 md:py-8 flex items-start">
-          <div class="w-full max-w-4xl m-auto pb-6 md:pb-0">
-            <div class="anim-item anim-d1 rounded-2xl bg-[#2A191D] text-white p-6 sm:p-12 md:p-14 text-center relative overflow-hidden">
+        const grid = container.querySelector('#projectsGrid');
+        getSortedExperiences().forEach((item) => {
+          const url = item.site || item.ig;
+          const card = document.createElement('article');
+          card.className = 'exp-card rounded-xl bg-stone-50 border border-stone-100 overflow-hidden flex flex-col';
+          const videos = (item.videos || []).filter((v) => v.url);
+          const alignClass = item.align || 'text-left';
+
+          card.innerHTML = `
+            <div class="p-5 flex flex-col gap-2 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-primary">${escapeHtml(item.categoryLabel)}</span>
+                <span class="text-[10px] font-semibold text-muted">${escapeHtml(formatDateId(item.updatedAt))}</span>
+              </div>
+              <h2 class="text-base font-bold text-ink leading-snug">${url ? extLink(url, escapeHtml(item.title), 'underline decoration-accent decoration-2 underline-offset-4 hover:text-primary') : escapeHtml(item.title)}</h2>
+              <p class="text-xs text-muted leading-relaxed ${escapeHtml(alignClass)}">${escapeHtml(item.desc)}</p>
+              ${videos.length ? `<div class="video-list">${videos.map((v) => extLink(v.url, '&#9654; ' + escapeHtml(v.title), '')).join('')}</div>` : ''}
+              <div class="mt-auto flex flex-wrap gap-x-4 gap-y-2 text-xs font-bold">
+                ${extLink(item.site, 'Situs web', 'text-muted hover:text-primary')}
+                ${extLink(item.ig, 'Instagram', 'text-muted hover:text-primary')}
+              </div>
+            </div>`;
+
+          if (item.visual === 'vo' && (!item.docs || item.docs.length === 0)) {
+            const voBox = document.createElement('div');
+            voBox.className = 'vo-visual';
+            voBox.setAttribute('aria-hidden', 'true');
+            voBox.innerHTML = `
+              <div class="mic-ring">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                  <line x1="12" x2="12" y1="19" y2="22"/>
+                </svg>
+              </div>
+              <div class="wave"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+              <span class="vo-tag">Voice Over &amp; Dubbing</span>`;
+            card.prepend(voBox);
+          } else {
+            card.prepend(makeCarousel(item));
+          }
+          grid.appendChild(card);
+        });
+      }
+
+      function renderContactPage() {
+        return `
+          <div class="page-panel max-w-4xl mx-auto pb-6 md:pb-0">
+            <div class="rounded-2xl bg-[#2A191D] text-white p-6 sm:p-12 md:p-14 text-center relative overflow-hidden">
               <div class="contact-glow absolute -top-24 -right-24 w-64 h-64 rounded-full bg-accent/25 blur-3xl pointer-events-none"></div>
               <div class="relative z-10">
                 <p class="text-[11px] font-bold tracking-[0.22em] uppercase text-accent mb-3">Contact Me</p>
-                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
+                <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
                   Mari Berkolaborasi
-                </h2>
+                </h1>
                 <p class="text-sm sm:text-base text-stone-300 max-w-lg mx-auto leading-relaxed mb-8">
                   Terbuka untuk kerja sama MC, Moderator, Penyiar, dan Voice Over.
                 </p>
 
-                <div class="anim-item anim-d2 flex flex-col sm:flex-row items-center justify-center gap-3">
-                  <a href="https://wa.me/6287837731513?text=Halo%20Ananda%20Dwi%20Salsabila%2C%20saya%20melihat%20portofolio%20dan%20ingin%20berdiskusi%20mengenai%20kerja%20sama." target="_blank" rel="noopener noreferrer" class="contact-cta w-full sm:w-auto px-7 py-3.5 rounded-sm bg-accent text-white text-xs font-bold tracking-[0.14em] uppercase">
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                  <a href="https://wa.me/6287837731513?text=Halo%20Ananda%20Dwi%20Salsabila%2C%20saya%20melihat%20portofolio%20dan%20ingin%20berdiskusi%20mengenai%20kerja%20sama." target="_blank" rel="noopener noreferrer" class="contact-cta w-full sm:w-auto px-7 py-3.5 rounded-sm bg-accent text-white text-xs font-bold tracking-[0.14em] uppercase no-underline">
                     Hubungi via WhatsApp
                   </a>
-                  <a href="https://instagram.com/nanddwie" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-7 py-3.5 rounded-sm border border-white/25 bg-white/10 text-white text-xs font-bold tracking-[0.14em] uppercase hover:bg-white/20 transition-colors">
+                  <a href="https://instagram.com/nanddwie" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-7 py-3.5 rounded-sm border border-white/25 bg-white/10 text-white text-xs font-bold tracking-[0.14em] uppercase hover:bg-white/20 transition-colors no-underline">
                     Instagram @nanddwie
                   </a>
                 </div>
@@ -844,310 +1215,521 @@
               </div>
             </div>
           </div>
-        </section>
-
-      </div>
-    </main>
-
-    <!-- ==================== FOOTER KONTROL SLIDE (DESKTOP) ==================== -->
-    <footer class="hidden md:flex shrink-0 h-12 px-8 lg:px-14 border-t border-stone-100 items-center justify-between text-[11px] font-semibold text-muted bg-card">
-      <span id="slideCounter">01 / 05 — HOME</span>
-      <div class="flex items-center gap-2">
-        <button type="button" id="prevSlideBtn" class="px-3 py-1 rounded border border-stone-200 hover:border-primary hover:text-primary transition-colors">&larr; Prev</button>
-        <button type="button" id="nextSlideBtn" class="px-3 py-1 rounded border border-stone-200 hover:border-primary hover:text-primary transition-colors">Next &rarr;</button>
-      </div>
-    </footer>
-
-    <!-- ==================== BOTTOM NAV (KHUSUS HP) ==================== -->
-    <nav aria-label="Navigasi seluler" class="mobile-bottom-nav">
-      <button type="button" data-go-slide="0" class="mob-nav-btn active">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M3 10.5L12 3l9 7.5"></path>
-          <path d="M5 9.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
-        </svg>
-        <span>Home</span>
-      </button>
-      <button type="button" data-go-slide="1" class="mob-nav-btn">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="8" r="4"></circle>
-          <path d="M4 20c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"></path>
-        </svg>
-        <span>About</span>
-      </button>
-      <button type="button" data-go-slide="2" class="mob-nav-btn">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
-          <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
-          <line x1="12" y1="19" x2="12" y2="22"></line>
-        </svg>
-        <span>Service</span>
-      </button>
-      <button type="button" data-go-slide="3" class="mob-nav-btn">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
-          <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
-        </svg>
-        <span>Work</span>
-      </button>
-      <button type="button" data-go-slide="4" class="mob-nav-btn">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-        </svg>
-        <span>Contact</span>
-      </button>
-    </nav>
-
-  </div>
-
-  <!-- ==================== ZOOM FOTO ==================== -->
-  <dialog id="lightbox" aria-label="Foto dokumentasi">
-    <button type="button" id="lbClose" aria-label="Tutup">&times;</button>
-    <figure class="protect"><img id="lbImg" alt=""></figure>
-    <div class="lb-bar">
-      <button type="button" id="lbPrev" aria-label="Foto sebelumnya">&larr;</button>
-      <span id="lbCaption"></span>
-      <button type="button" id="lbNext" aria-label="Foto berikutnya">&rarr;</button>
-    </div>
-  </dialog>
-
-  <script>
-    const slideLabels = ['HOME', 'ABOUT', 'SERVICE', 'EXPERIENCE', 'CONTACT'];
-    let currentSlide = 0;
-    const totalSlides = slideLabels.length;
-
-    const slidesTrack = document.getElementById('slidesTrack');
-    const topNavBtns = document.querySelectorAll('.top-nav-btn');
-    const mobNavBtns = document.querySelectorAll('.mob-nav-btn');
-    const slideCounter = document.getElementById('slideCounter');
-    const prevSlideBtn = document.getElementById('prevSlideBtn');
-    const nextSlideBtn = document.getElementById('nextSlideBtn');
-
-    function goToSlide(index) {
-      currentSlide = (index + totalSlides) % totalSlides;
-      slidesTrack.style.transform = `translate3d(-${currentSlide * 100}%, 0, 0)`;
-
-      topNavBtns.forEach((btn, i) => btn.classList.toggle('active', i === currentSlide));
-      mobNavBtns.forEach((btn, i) => btn.classList.toggle('active', i === currentSlide));
-      Array.from(slidesTrack.children).forEach((el, i) => {
-        el.inert = i !== currentSlide;
-        el.classList.toggle('is-active', i === currentSlide);
-      });
-      if (slideCounter) {
-        slideCounter.textContent = `0${currentSlide + 1} / 0${totalSlides} — ${slideLabels[currentSlide]}`;
-      }
-    }
-
-    document.querySelectorAll('[data-go-slide]').forEach((btn) => {
-      btn.addEventListener('click', () => goToSlide(Number(btn.dataset.goSlide)));
-    });
-    if (prevSlideBtn) prevSlideBtn.addEventListener('click', () => goToSlide(currentSlide - 1));
-    if (nextSlideBtn) nextSlideBtn.addEventListener('click', () => goToSlide(currentSlide + 1));
-
-    document.addEventListener('keydown', (e) => {
-      if (document.getElementById('lightbox').open) return;
-      if (e.key === 'ArrowRight') goToSlide(currentSlide + 1);
-      if (e.key === 'ArrowLeft') goToSlide(currentSlide - 1);
-    });
-
-    let touchStartX = 0;
-    let touchStartY = 0;
-    slidesTrack.addEventListener('touchstart', (e) => {
-      touchStartX = e.changedTouches[0].screenX;
-      touchStartY = e.changedTouches[0].screenY;
-    }, { passive: true });
-    slidesTrack.addEventListener('touchend', (e) => {
-      const dx = e.changedTouches[0].screenX - touchStartX;
-      const dy = e.changedTouches[0].screenY - touchStartY;
-      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-        if (dx < 0 && currentSlide < totalSlides - 1) goToSlide(currentSlide + 1);
-        if (dx > 0 && currentSlide > 0) goToSlide(currentSlide - 1);
-      }
-    }, { passive: true });
-
-    goToSlide(0);
-
-    // Teks peran bergantian halus di halaman Home
-    const roleEl = document.getElementById('rotatingRole');
-    const roles = ['Master of Ceremony', 'Moderator', 'Penyiar Radio', 'Voice Over Talent'];
-    let roleIdx = 0;
-    if (roleEl) {
-      setInterval(() => {
-        roleEl.classList.add('is-switching');
-        setTimeout(() => {
-          roleIdx = (roleIdx + 1) % roles.length;
-          roleEl.textContent = roles[roleIdx];
-          roleEl.classList.remove('is-switching');
-        }, 280);
-      }, 2800);
-    }
-
-    // DATA PENGALAMAN
-    const experiences = [
-      { categoryLabel: 'Penyiaran', title: 'Radio Sinfoni FM 107.7 MHz',
-        site: 'https://sinfoni.uinmataram.ac.id', ig: 'https://www.instagram.com/voice.ofcampus',
-        desc: 'Membawakan program siaran radio dengan gaya komunikasi yang hangat, informatif, dan terstruktur.',
-        docs: [
-          { src: 'sinfoni-1.jpg', caption: 'On-air di studio' },
-          { src: 'sinfoni-2.jpg', caption: 'Persiapan siaran' },
-          { src: 'sinfoni-3.jpg', caption: 'Bersama tim' }
-        ] },
-      { categoryLabel: 'Komunitas Beasiswa BI', title: 'GenBI (Generasi Baru Indonesia)',
-        site: '', ig: 'https://www.instagram.com/genbi.ntb',
-        desc: 'Berpartisipasi aktif dalam program edukasi, pengabdian masyarakat, dan pengembangan kepemimpinan bersama komunitas GenBI di Mataram.',
-        docs: [
-          { src: 'genbi-1.jpg', caption: 'Kegiatan GenBI' },
-          { src: 'genbi-2.jpg', caption: 'Pengabdian masyarakat' },
-          { src: 'genbi-3.jpg', caption: 'Bersama anggota' }
-        ] },
-      { categoryLabel: 'MC', title: 'Master of Ceremony', site: '', ig: '',
-        desc: 'Mengelola ritme dan susunan acara secara tepat sekaligus menjaga interaksi yang hangat bersama audiens.',
-        docs: [
-          { src: 'mc-1.jpg', caption: 'Memandu acara' },
-          { src: 'mc-2.jpg', caption: 'Di atas panggung' },
-          { src: 'mc-3.jpg', caption: 'Bersama penyelenggara' }
-        ] },
-      { categoryLabel: 'Moderator', title: 'Moderator Seminar & Talkshow', site: '', ig: '',
-        desc: 'Mengarahkan jalannya diskusi antara narasumber dan audiens agar tetap fokus, interaktif, dan tepat waktu. Mampu menjaga alur forum tetap hangat, terstruktur, dan hidup sehingga pesan utama tersampaikan secara efektif.',
-        docs: [
-          { src: 'moderator-1.jpg', caption: 'Memoderatori seminar' },
-          { src: 'moderator-2.jpg', caption: 'Sesi tanya jawab' },
-          { src: 'moderator-3.jpg', caption: 'Bersama narasumber' }
-        ] },
-      { categoryLabel: 'Dubber & VO', title: 'Dubber & Voice Over Talent', site: '', ig: '', visual: 'vo',
-        videos: [
-          { title: 'Dubbing 1', url: 'https://youtu.be/8TFkYFDmiNE' },
-          { title: 'Dubbing 2', url: 'https://youtu.be/HrFasb_K2IM' },
-          { title: 'IG Reel', url: 'https://www.instagram.com/share/GFhf_fuYt' }
-        ],
-        desc: 'Menghasilkan rekaman suara dengan intonasi, tempo, dan artikulasi yang presisi sesuai kebutuhan serta karakter pesan.',
-        docs: [] }
-    ];
-
-    const projectsGrid = document.getElementById('projectsGrid');
-    const extLink = (url, label, cls) => url ? `<a href="${url}" target="_blank" rel="noopener noreferrer" class="${cls}">${label}</a>` : '';
-    const formats = ['jpg', 'jpeg', 'png', 'JPG'];
-
-    function makeCarousel(item) {
-      const box = document.createElement('div');
-      box.className = 'carousel';
-      box.innerHTML = `<div class="track" tabindex="0" aria-label="Foto ${item.title}"></div>
-        <button type="button" class="arrow prev" aria-label="Foto sebelumnya">&#8249;</button>
-        <button type="button" class="arrow next" aria-label="Foto berikutnya">&#8250;</button>
-        <span class="count"></span><p class="empty">Foto segera hadir</p>`;
-      const track = box.querySelector('.track');
-      const [prev, next] = box.querySelectorAll('.arrow');
-
-      function update() {
-        const shots = [...track.querySelectorAll('.shot.ready')];
-        const i = Math.max(0, Math.min(shots.length - 1, Math.round(track.scrollLeft / (track.clientWidth || 1))));
-        box.classList.toggle('has-photo', shots.length > 0);
-        box.classList.toggle('many', shots.length > 1);
-        box.querySelector('.count').textContent = `${i + 1} / ${shots.length}`;
-        prev.disabled = i <= 0;
-        next.disabled = i >= shots.length - 1;
+        `;
       }
 
-      item.docs.forEach((d) => {
-        const shot = document.createElement('button');
-        shot.type = 'button';
-        shot.className = 'shot protect';
-        shot.setAttribute('aria-label', 'Perbesar foto: ' + d.caption);
-        const img = new Image();
-        img.alt = d.caption;
-        img.decoding = 'async';
-        let f = 0;
-        img.onload = () => { shot.classList.add('ready'); update(); };
-        img.onerror = () => {
-          f += 1;
-          if (f < formats.length) img.src = d.src.replace(/\.[^.]+$/, '.' + formats[f]);
-          else { shot.remove(); update(); }
-        };
-        img.src = d.src;
-        shot.appendChild(img);
-        shot.addEventListener('click', () => openPhoto(track, img));
-        track.appendChild(shot);
-      });
+      function renderLoginPage() {
+        return `
+          <div class="page-panel max-w-sm mx-auto py-6 md:py-10">
+            <div class="rounded-2xl bg-stone-50 border border-stone-200/80 p-6 sm:p-8 shadow-sm">
+              <div class="flex items-center gap-3 mb-2">
+                <span class="w-7 h-[2px] bg-primary"></span>
+                <span class="text-[11px] font-bold tracking-[0.22em] uppercase text-primary">CMS</span>
+              </div>
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight mb-5">Login</h1>
 
-      const move = (step) => track.scrollBy({ left: step * track.clientWidth, behavior: 'smooth' });
-      prev.addEventListener('click', () => move(-1));
-      next.addEventListener('click', () => move(1));
-      track.addEventListener('scroll', update, { passive: true });
-      ['touchstart', 'touchend'].forEach((t) => box.addEventListener(t, (e) => e.stopPropagation(), { passive: true }));
-      track.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-          e.preventDefault(); e.stopPropagation();
-          move(e.key === 'ArrowRight' ? 1 : -1);
+              <form id="cmsLoginForm" novalidate class="space-y-4">
+                <div>
+                  <label for="cmsPasswordInput" class="block text-[11px] font-bold tracking-[0.14em] uppercase text-muted mb-1.5">Sandi</label>
+                  <div class="relative">
+                    <input id="cmsPasswordInput" type="password" required autocomplete="current-password"
+                      class="w-full min-h-[46px] pl-4 pr-12 py-2.5 rounded-xl border border-stone-200 bg-card text-sm text-ink focus:outline-none focus:border-primary" />
+                    <button id="togglePasswordBtn" type="button" aria-label="Tampilkan atau sembunyikan sandi"
+                      class="absolute right-2 top-1/2 -translate-y-1/2 min-w-[36px] min-h-[36px] flex items-center justify-center text-muted hover:text-primary cursor-pointer">
+                      <svg id="eyeOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                      </svg>
+                      <svg id="eyeClosed" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                <p id="cmsLoginError" class="hidden text-xs font-semibold text-primary bg-primary-soft border border-primary/20 rounded-xl px-3.5 py-2.5" role="alert"></p>
+
+                <button type="submit" class="btn-shimmer w-full min-h-[46px] rounded-sm bg-primary text-white text-[11px] font-bold tracking-[0.16em] uppercase hover:bg-primary-hover transition-colors cursor-pointer">
+                  Masuk
+                </button>
+              </form>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderAdminPage() {
+        const items = getSortedExperiences();
+        const editing = state.editingId ? state.experiencesMap.get(state.editingId) : null;
+        const activeAlign = editing?.align || state.selectedAlign || 'text-left';
+        const firstPhoto = editing?.docs?.[0]?.src || '';
+
+        return `
+          <div class="page-panel max-w-5xl mx-auto space-y-8 pb-6 md:pb-0">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-stone-100 pb-4">
+              <div>
+                <div class="flex items-center gap-3 mb-1.5">
+                  <span class="w-7 h-[2px] bg-primary"></span>
+                  <span class="text-[11px] font-bold tracking-[0.22em] uppercase text-primary">CMS</span>
+                </div>
+                <h1 class="text-2xl sm:text-4xl font-extrabold text-ink tracking-tight">Kelola Dokumentasi</h1>
+              </div>
+              <div class="flex items-center gap-2">
+                <a href="#/experience" class="px-4 py-2 rounded-sm border border-stone-200 text-[11px] font-bold uppercase tracking-wider text-ink hover:border-primary hover:text-primary no-underline">Lihat Galeri</a>
+                <button id="cmsLogoutBtn" type="button" class="px-4 py-2 rounded-sm bg-primary text-white text-[11px] font-bold uppercase tracking-wider hover:bg-primary-hover cursor-pointer">Keluar</button>
+              </div>
+            </div>
+
+            <section class="rounded-2xl bg-stone-50 border border-stone-200/80 p-5 sm:p-7">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                <h2 class="text-lg font-extrabold text-ink">
+                  ${editing ? `Edit: ${escapeHtml(editing.title)}` : 'Tambah Dokumentasi'}
+                </h2>
+                ${editing ? `<button id="cmsCancelEditBtn" type="button" class="text-xs font-bold text-primary hover:underline cursor-pointer">Batal Edit</button>` : ''}
+              </div>
+
+              <form id="cmsDocForm" novalidate class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-7 space-y-4">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label for="docTitle" class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1">Judul</label>
+                      <input id="docTitle" type="text" required value="${escapeHtml(editing?.title || '')}"
+                        class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-stone-200 bg-card text-sm text-ink focus:outline-none focus:border-primary" />
+                    </div>
+                    <div>
+                      <label for="docCategory" class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1">Kategori</label>
+                      <input id="docCategory" type="text" required value="${escapeHtml(editing?.categoryLabel || '')}"
+                        class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-stone-200 bg-card text-sm text-ink focus:outline-none focus:border-primary" />
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label for="docDate" class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1">Tanggal Upload</label>
+                      <input id="docDate" type="date" required value="${escapeHtml(editing?.updatedAt || getTodayIso())}"
+                        class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-stone-200 bg-card text-sm text-ink focus:outline-none focus:border-primary" />
+                    </div>
+                    <div>
+                      <span class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1">Perataan Teks</span>
+                      <div class="inline-flex rounded-xl border border-stone-200 bg-card p-1 gap-1" role="group" aria-label="Perataan teks">
+                        <button type="button" data-align="text-left" class="align-opt px-3 py-1.5 rounded-lg text-[11px] font-bold cursor-pointer ${activeAlign === 'text-left' ? 'bg-primary text-white' : 'text-muted'}">Kiri</button>
+                        <button type="button" data-align="text-center" class="align-opt px-3 py-1.5 rounded-lg text-[11px] font-bold cursor-pointer ${activeAlign === 'text-center' ? 'bg-primary text-white' : 'text-muted'}">Tengah</button>
+                        <button type="button" data-align="text-justify" class="align-opt px-3 py-1.5 rounded-lg text-[11px] font-bold cursor-pointer ${activeAlign === 'text-justify' ? 'bg-primary text-white' : 'text-muted'}">Kiri-Kanan</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label for="docDesc" class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1">Penjelasan</label>
+                    <textarea id="docDesc" rows="4" required
+                      class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-card text-sm text-ink leading-relaxed focus:outline-none focus:border-primary ${escapeHtml(activeAlign)}">${escapeHtml(editing?.desc || '')}</textarea>
+                  </div>
+                </div>
+
+                <div class="lg:col-span-5 flex flex-col justify-between gap-4">
+                  <div class="rounded-xl border border-stone-200 bg-card p-4 space-y-3">
+                    <div>
+                      <label for="docPhotoFile" class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1.5">Foto Dokumentasi</label>
+                      <input id="docPhotoFile" type="file" accept="image/*" class="cms-file-input" />
+                    </div>
+                    <div>
+                      <label for="docPhotoUrl" class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1">URL Gambar Alternatif</label>
+                      <input id="docPhotoUrl" type="url" placeholder="https://..."
+                        class="w-full min-h-[42px] px-3 py-2 rounded-xl border border-stone-200 bg-stone-50 text-xs text-ink focus:outline-none focus:border-primary" />
+                    </div>
+                    <div id="docPreviewBox" class="${firstPhoto ? '' : 'hidden'} space-y-2">
+                      <div class="aspect-[4/3] w-full rounded-lg overflow-hidden bg-primary-soft relative protect">
+                        <img id="docPreviewImg" src="${escapeHtml(firstPhoto)}" alt="Pratinjau foto" class="w-full h-full object-cover" />
+                      </div>
+                      <button id="docClearPhotoBtn" type="button" class="text-[11px] font-bold text-primary hover:underline cursor-pointer">Hapus Foto</button>
+                    </div>
+                  </div>
+
+                  <p id="cmsFormError" class="hidden text-xs font-semibold text-primary bg-primary-soft border border-primary/20 rounded-xl px-3.5 py-2" role="alert"></p>
+
+                  <button type="submit" class="btn-shimmer w-full min-h-[46px] rounded-sm bg-primary text-white text-[11px] font-bold tracking-[0.16em] uppercase hover:bg-primary-hover transition-colors cursor-pointer">
+                    ${editing ? 'Simpan Perubahan' : 'Publikasikan'}
+                  </button>
+                </div>
+              </form>
+            </section>
+
+            <section class="space-y-3">
+              <h2 class="text-base font-extrabold text-ink">Daftar Dokumentasi (${items.length})</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                ${items.map((item) => {
+                  const thumb = item.docs?.[0]?.src || '';
+                  return `
+                    <div class="rounded-xl bg-stone-50 border border-stone-100 p-4 flex flex-col justify-between gap-3">
+                      <div class="flex items-start gap-3">
+                        <div class="w-16 h-16 rounded-lg overflow-hidden bg-primary-soft shrink-0 flex items-center justify-center">
+                          ${thumb
+                            ? `<img src="${escapeHtml(thumb)}" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover" />`
+                            : `<span class="text-[10px] font-extrabold text-primary">VO</span>`}
+                        </div>
+                        <div class="min-w-0">
+                          <p class="text-[10px] font-bold uppercase text-primary">${escapeHtml(item.categoryLabel)}</p>
+                          <h3 class="text-sm font-bold text-ink truncate">${escapeHtml(item.title)}</h3>
+                          <p class="text-[11px] text-muted">${escapeHtml(formatDateId(item.updatedAt))}</p>
+                        </div>
+                      </div>
+                      <div class="flex items-center gap-2 pt-2 border-t border-stone-200/70">
+                        <button type="button" data-edit-id="${escapeHtml(item.id)}" class="cms-edit-btn flex-1 py-1.5 rounded-sm bg-primary-soft text-primary text-[11px] font-bold uppercase hover:bg-primary hover:text-white transition-colors cursor-pointer">Edit</button>
+                        <button type="button" data-delete-id="${escapeHtml(item.id)}" data-delete-title="${escapeHtml(item.title)}" class="cms-delete-btn px-3 py-1.5 rounded-sm border border-stone-200 text-[11px] font-bold uppercase text-muted hover:border-primary hover:text-primary transition-colors cursor-pointer">Hapus</button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </section>
+          </div>
+        `;
+      }
+
+      function renderNotFoundPage() {
+        return `
+          <div class="page-panel max-w-md mx-auto py-16 text-center">
+            <p class="text-5xl font-extrabold text-primary mb-3">404</p>
+            <h1 class="text-2xl font-extrabold text-ink mb-2">Halaman Tidak Ditemukan</h1>
+            <a href="#/" class="inline-flex items-center mt-4 px-6 py-3 rounded-sm bg-primary text-white text-[11px] font-bold tracking-[0.16em] uppercase no-underline">Kembali ke Home</a>
+          </div>
+        `;
+      }
+
+      function updateNavigation(route) {
+        const topLogin = document.getElementById('topLoginLink');
+        const mobLogin = document.getElementById('mobLoginLink');
+        const targetRoute = state.isAuthenticated ? '/admin' : '/login';
+        const targetLabel = state.isAuthenticated ? 'Admin' : 'Login';
+
+        if (topLogin) {
+          topLogin.href = '#' + targetRoute;
+          topLogin.setAttribute('data-nav', targetRoute);
+          topLogin.textContent = targetLabel;
         }
-      });
-      update();
-      return box;
-    }
+        if (mobLogin) {
+          mobLogin.href = '#' + targetRoute;
+          mobLogin.setAttribute('data-nav', targetRoute);
+          const span = mobLogin.querySelector('span');
+          if (span) span.textContent = targetLabel;
+        }
 
-    experiences.forEach((item) => {
-      const url = item.site || item.ig;
-      const card = document.createElement('article');
-      card.className = 'exp-card rounded-xl bg-stone-50 border border-stone-100 overflow-hidden flex flex-col';
-      const videos = (item.videos || []).filter((v) => v.url);
-      card.innerHTML = `
-        <div class="p-5 flex flex-col gap-2 flex-1">
-          <span class="text-xs font-bold text-primary">${item.categoryLabel}</span>
-          <h3 class="text-base font-bold text-ink leading-snug">${url ? extLink(url, item.title, 'underline decoration-accent decoration-2 underline-offset-4 hover:text-primary') : item.title}</h3>
-          <p class="text-xs text-muted leading-relaxed">${item.desc}</p>
-          ${videos.length ? `<div class="video-list">${videos.map((v) => extLink(v.url, '&#9654; ' + v.title, '')).join('')}</div>` : ''}
-          <div class="mt-auto flex flex-wrap gap-x-4 gap-y-2 text-xs font-bold">
-            ${extLink(item.site, 'Situs web', 'text-muted hover:text-primary')}
-            ${extLink(item.ig, 'Instagram', 'text-muted hover:text-primary')}
-          </div>
-        </div>`;
-      if (item.visual === 'vo') {
-        const voBox = document.createElement('div');
-        voBox.className = 'vo-visual';
-        voBox.setAttribute('aria-hidden', 'true');
-        voBox.innerHTML = `
-          <div class="mic-ring">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
-              <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
-              <line x1="12" x2="12" y1="19" y2="22"/>
-            </svg>
-          </div>
-          <div class="wave"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-          <span class="vo-tag">Voice Over &amp; Dubbing</span>`;
-        card.prepend(voBox);
-      } else {
-        card.prepend(makeCarousel(item));
+        document.querySelectorAll('.top-nav-btn, .mob-nav-btn').forEach((el) => {
+          el.classList.toggle('active', el.getAttribute('data-nav') === route);
+        });
+
+        const idx = PAGE_ORDER.indexOf(route);
+        const counter = document.getElementById('routeCounter');
+        if (counter) {
+          counter.textContent = idx >= 0
+            ? `0${idx + 1} / 0${PAGE_ORDER.length} — ${PAGE_LABELS[route]}`
+            : (PAGE_LABELS[route] || 'HOME');
+        }
       }
-      projectsGrid.appendChild(card);
-    });
 
-    /* Lightbox Zoom Foto */
-    const lightbox = document.getElementById('lightbox');
-    const lbImg = document.getElementById('lbImg');
-    let photos = [];
-    let current = 0;
-    function showPhoto(i) {
-      current = (i + photos.length) % photos.length;
-      lbImg.src = photos[current].src;
-      lbImg.alt = photos[current].alt;
-      document.getElementById('lbCaption').textContent = photos[current].alt;
-    }
-    function openPhoto(track, img) {
-      photos = [...track.querySelectorAll('.shot.ready img')];
-      showPhoto(photos.indexOf(img));
-      lightbox.showModal();
-    }
-    document.getElementById('lbClose').addEventListener('click', () => lightbox.close());
-    document.getElementById('lbPrev').addEventListener('click', () => showPhoto(current - 1));
-    document.getElementById('lbNext').addEventListener('click', () => showPhoto(current + 1));
-    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.close(); });
-    lightbox.addEventListener('keydown', (e) => {
-      e.stopPropagation();
-      if (e.key === 'ArrowLeft') showPhoto(current - 1);
-      if (e.key === 'ArrowRight') showPhoto(current + 1);
-    });
+      function bindPageEvents(route, container) {
+        if (state.roleTimerId) {
+          clearInterval(state.roleTimerId);
+          state.roleTimerId = null;
+        }
 
-    ['contextmenu', 'dragstart'].forEach((type) =>
-      document.addEventListener(type, (e) => { if (e.target.closest('.protect')) e.preventDefault(); }));
+        if (route === '/') {
+          const roleEl = container.querySelector('#rotatingRole');
+          const roles = ['Master of Ceremony', 'Moderator', 'Penyiar Radio', 'Voice Over Talent'];
+          let roleIdx = 0;
+          if (roleEl) {
+            state.roleTimerId = setInterval(() => {
+              roleEl.classList.add('is-switching');
+              setTimeout(() => {
+                roleIdx = (roleIdx + 1) % roles.length;
+                roleEl.textContent = roles[roleIdx];
+                roleEl.classList.remove('is-switching');
+              }, 280);
+            }, 2800);
+          }
+        }
+
+        if (route === '/login') {
+          const pwInput = container.querySelector('#cmsPasswordInput');
+          const toggleBtn = container.querySelector('#togglePasswordBtn');
+          const eyeOpen = container.querySelector('#eyeOpen');
+          const eyeClosed = container.querySelector('#eyeClosed');
+
+          toggleBtn?.addEventListener('click', () => {
+            if (!pwInput) return;
+            const show = pwInput.type === 'password';
+            pwInput.type = show ? 'text' : 'password';
+            eyeOpen?.classList.toggle('hidden', show);
+            eyeClosed?.classList.toggle('hidden', !show);
+          });
+
+          container.querySelector('#cmsLoginForm')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const errEl = container.querySelector('#cmsLoginError');
+            if (pwInput && pwInput.value === CMS_PASSWORD) {
+              state.isAuthenticated = true;
+              window.location.hash = '#/admin';
+            } else if (errEl) {
+              errEl.textContent = 'Sandi tidak sesuai.';
+              errEl.classList.remove('hidden');
+            }
+          });
+        }
+
+        if (route === '/admin') {
+          container.querySelector('#cmsLogoutBtn')?.addEventListener('click', () => {
+            state.isAuthenticated = false;
+            state.editingId = null;
+            window.location.hash = '#/';
+          });
+
+          container.querySelector('#cmsCancelEditBtn')?.addEventListener('click', () => {
+            state.editingId = null;
+            renderRoute();
+          });
+
+          const descEl = container.querySelector('#docDesc');
+          container.querySelectorAll('.align-opt').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const align = btn.getAttribute('data-align') || 'text-left';
+              state.selectedAlign = align;
+              container.querySelectorAll('.align-opt').forEach((b) => {
+                const active = b.getAttribute('data-align') === align;
+                b.classList.toggle('bg-primary', active);
+                b.classList.toggle('text-white', active);
+                b.classList.toggle('text-muted', !active);
+              });
+              if (descEl) {
+                descEl.classList.remove('text-left', 'text-center', 'text-justify');
+                descEl.classList.add(align);
+              }
+            });
+          });
+
+          const editing = state.editingId ? state.experiencesMap.get(state.editingId) : null;
+          let selectedPhotoSrc = editing?.docs?.[0]?.src || '';
+
+          const fileInput = container.querySelector('#docPhotoFile');
+          const urlInput = container.querySelector('#docPhotoUrl');
+          const previewBox = container.querySelector('#docPreviewBox');
+          const previewImg = container.querySelector('#docPreviewImg');
+          const clearPhotoBtn = container.querySelector('#docClearPhotoBtn');
+          const errEl = container.querySelector('#cmsFormError');
+
+          fileInput?.addEventListener('change', (e) => {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            if (!file.type.startsWith('image/')) {
+              if (errEl) { errEl.textContent = 'Pilih file gambar.'; errEl.classList.remove('hidden'); }
+              return;
+            }
+            if (file.size > 5 * 1024 * 1024) {
+              if (errEl) { errEl.textContent = 'Ukuran maksimal 5 MB.'; errEl.classList.remove('hidden'); }
+              return;
+            }
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+              selectedPhotoSrc = String(ev.target?.result || '');
+              if (previewImg) previewImg.src = selectedPhotoSrc;
+              previewBox?.classList.remove('hidden');
+              errEl?.classList.add('hidden');
+            };
+            reader.readAsDataURL(file);
+          });
+
+          urlInput?.addEventListener('input', (e) => {
+            const val = e.target.value.trim();
+            if (/^https?:\/\//i.test(val)) {
+              selectedPhotoSrc = val;
+              if (previewImg) previewImg.src = val;
+              previewBox?.classList.remove('hidden');
+              errEl?.classList.add('hidden');
+            }
+          });
+
+          clearPhotoBtn?.addEventListener('click', () => {
+            selectedPhotoSrc = '';
+            if (fileInput) fileInput.value = '';
+            if (urlInput) urlInput.value = '';
+            if (previewImg) previewImg.src = '';
+            previewBox?.classList.add('hidden');
+          });
+
+          container.querySelector('#cmsDocForm')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const title = container.querySelector('#docTitle').value.trim();
+            const categoryLabel = container.querySelector('#docCategory').value.trim();
+            const updatedAt = container.querySelector('#docDate').value || getTodayIso();
+            const desc = container.querySelector('#docDesc').value.trim();
+
+            if (!title || !categoryLabel || !desc) {
+              if (errEl) { errEl.textContent = 'Lengkapi judul, kategori, tanggal, dan penjelasan.'; errEl.classList.remove('hidden'); }
+              return;
+            }
+
+            sortSeq += 1;
+
+            if (state.editingId && state.experiencesMap.has(state.editingId)) {
+              const old = state.experiencesMap.get(state.editingId);
+              const nextDocs = selectedPhotoSrc
+                ? [{ src: selectedPhotoSrc, caption: title }, ...(old.docs || []).slice(1)]
+                : [];
+              state.experiencesMap.set(state.editingId, {
+                ...old,
+                title,
+                categoryLabel,
+                updatedAt,
+                desc,
+                align: state.selectedAlign,
+                sortOrder: sortSeq,
+                docs: nextDocs
+              });
+              state.editingId = null;
+              showToast('Dokumentasi diperbarui');
+            } else {
+              const newId = 'doc-' + Date.now();
+              state.experiencesMap.set(newId, {
+                id: newId,
+                categoryLabel,
+                title,
+                site: '',
+                ig: '',
+                desc,
+                updatedAt,
+                sortOrder: sortSeq,
+                align: state.selectedAlign,
+                docs: selectedPhotoSrc ? [{ src: selectedPhotoSrc, caption: title }] : [],
+                videos: []
+              });
+              showToast('Dokumentasi ditambahkan');
+            }
+            renderRoute();
+          });
+
+          container.querySelectorAll('.cms-edit-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const id = btn.getAttribute('data-edit-id');
+              const item = state.experiencesMap.get(id);
+              state.editingId = id;
+              state.selectedAlign = item?.align || 'text-left';
+              renderRoute();
+              container.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+          });
+
+          container.querySelectorAll('.cms-delete-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              state.pendingDeleteId = btn.getAttribute('data-delete-id');
+              const title = btn.getAttribute('data-delete-title') || '';
+              const desc = document.getElementById('deleteModalDesc');
+              if (desc) desc.textContent = `Hapus "${title}" dari daftar dokumentasi?`;
+              const modal = document.getElementById('deleteModal');
+              modal?.classList.remove('hidden');
+              modal?.classList.add('flex');
+            });
+          });
+        }
+      }
+
+      function getCurrentRoute() {
+        const raw = (window.location.hash || '#/').replace(/^#/, '');
+        return raw.startsWith('/') ? raw : '/' + raw;
+      }
+
+      function renderRoute() {
+        const app = document.getElementById('app');
+        if (!app) return;
+
+        let route = getCurrentRoute();
+        if (route === '') route = '/';
+
+        if (route === '/admin' && !state.isAuthenticated) {
+          window.location.hash = '#/login';
+          return;
+        }
+        if (route === '/login' && state.isAuthenticated) {
+          window.location.hash = '#/admin';
+          return;
+        }
+
+        updateNavigation(route);
+
+        if (route === '/') app.innerHTML = renderHomePage();
+        else if (route === '/about') app.innerHTML = renderAboutPage();
+        else if (route === '/service') app.innerHTML = renderServicePage();
+        else if (route === '/experience') renderExperiencePage(app);
+        else if (route === '/contact') app.innerHTML = renderContactPage();
+        else if (route === '/login') app.innerHTML = renderLoginPage();
+        else if (route === '/admin') app.innerHTML = renderAdminPage();
+        else app.innerHTML = renderNotFoundPage();
+
+        app.scrollTop = 0;
+        bindPageEvents(route, app);
+      }
+
+      // Desktop Prev / Next multi-page controls
+      document.getElementById('prevPageBtn')?.addEventListener('click', () => {
+        const route = getCurrentRoute();
+        const idx = PAGE_ORDER.indexOf(route);
+        const prevIdx = idx <= 0 ? PAGE_ORDER.length - 1 : idx - 1;
+        window.location.hash = '#' + PAGE_ORDER[prevIdx];
+      });
+      document.getElementById('nextPageBtn')?.addEventListener('click', () => {
+        const route = getCurrentRoute();
+        const idx = PAGE_ORDER.indexOf(route);
+        const nextIdx = idx < 0 ? 0 : (idx + 1) % PAGE_ORDER.length;
+        window.location.hash = '#' + PAGE_ORDER[nextIdx];
+      });
+
+      // Lightbox controls
+      document.getElementById('lbClose')?.addEventListener('click', () => lightbox.close());
+      document.getElementById('lbPrev')?.addEventListener('click', () => showPhoto(lbIndex - 1));
+      document.getElementById('lbNext')?.addEventListener('click', () => showPhoto(lbIndex + 1));
+      lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.close(); });
+      lightbox.addEventListener('keydown', (e) => {
+        e.stopPropagation();
+        if (e.key === 'ArrowLeft') showPhoto(lbIndex - 1);
+        if (e.key === 'ArrowRight') showPhoto(lbIndex + 1);
+      });
+
+      // Delete modal controls
+      const deleteModal = document.getElementById('deleteModal');
+      const closeDeleteModal = () => {
+        state.pendingDeleteId = null;
+        deleteModal?.classList.add('hidden');
+        deleteModal?.classList.remove('flex');
+      };
+      document.getElementById('deleteCancelBtn')?.addEventListener('click', closeDeleteModal);
+      document.getElementById('deleteConfirmBtn')?.addEventListener('click', () => {
+        if (state.pendingDeleteId && state.experiencesMap.has(state.pendingDeleteId)) {
+          state.experiencesMap.delete(state.pendingDeleteId);
+          showToast('Dokumentasi dihapus');
+        }
+        closeDeleteModal();
+        renderRoute();
+      });
+      deleteModal?.addEventListener('click', (e) => { if (e.target === deleteModal) closeDeleteModal(); });
+
+      // Image protection
+      ['contextmenu', 'dragstart'].forEach((type) =>
+        document.addEventListener(type, (e) => { if (e.target.closest('.protect')) e.preventDefault(); })
+      );
+
+      // Keyboard navigation across pages
+      document.addEventListener('keydown', (e) => {
+        if (lightbox.open) return;
+        const tag = document.activeElement?.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+        const idx = PAGE_ORDER.indexOf(getCurrentRoute());
+        if (idx === -1) return;
+        if (e.key === 'ArrowRight') window.location.hash = '#' + PAGE_ORDER[(idx + 1) % PAGE_ORDER.length];
+        if (e.key === 'ArrowLeft') window.location.hash = '#' + PAGE_ORDER[(idx - 1 + PAGE_ORDER.length) % PAGE_ORDER.length];
+      });
+
+      window.addEventListener('hashchange', renderRoute);
+      if (!window.location.hash) window.location.hash = '#/';
+      renderRoute();
+    })();
   </script>
 </body>
 </html>
